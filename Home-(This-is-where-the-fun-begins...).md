@@ -9,8 +9,6 @@ Welcome my apprentice, to the documentation for DARTH-VADEr! Here we aim to prov
 
 Ready to get started? Well then, look to your right (or below if on mobile), and begin your journey to the dark side!
 
-<p align="center">
-<img src="https://github.com/jvtalwar/DARTH_VADEr/tree/main/imgs/VADEr_Researcher.png" width = 300>
-</p>
+<p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/tree/main/imgs/VADEr_Researcher.png" width = 300></p>
 
 
