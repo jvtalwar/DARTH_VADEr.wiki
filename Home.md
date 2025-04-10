@@ -4,7 +4,7 @@ Welcome my apprentice, to the documentation for DARTH-VADEr! Here we aim to prov
 
 ```diff
 + Training VADEr - A comprehensive overview of VADEr, including supported techniques in data augmentation, architectural adaptability, custom loss formulations, and more!
-+ Conducting Inference with VADEr - Instantiating VADEr, loading trained models, and conducting inference.  
++ Conducting Inference with VADEr - Instantiating VADEr, loading trained models, and conducting inference to generate PRSs.  
 + Computing and Extracting DARTH Scores - A tutorial on how to compute DARTH scores on a (ideally trained) VADEr model. 
 - Force Choke - Still working on it...
 ```
