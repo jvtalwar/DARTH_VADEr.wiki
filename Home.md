@@ -1,3 +1,5 @@
+## This is where the fun begins...
+
 Welcome my apprentice, to the documentation for DARTH-VADEr! Here we aim to provide you with everything one might need to release our DARTH-VADEr framework on any given problem in SNP-level genotype-to-phenotype modeling. Curious as to the details and intricacies unveiled here?
 
 ```diff
