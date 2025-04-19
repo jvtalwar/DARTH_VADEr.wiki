@@ -58,4 +58,4 @@ Thus, given the above, **we highly recommend formulating composite-level feather
 
 In our training procedure, to improve training convergence (for not only VADEr, but also all other ML baselines) we found it strongly advantageous to standardize feature representations to the training set distribution. That is we computed the mean and standard deviation of all variants in the training set and then [z-scored](https://en.wikipedia.org/wiki/Standard_score) all features according to these training set statistics. Thus **we strongly recommend standardizing all features across all datasets of interest according to training set** (i.e., converting raw allele count 0/1/2 feathers to z-scored allele feathers).
 
-
+### Mapping Variants to Patches:
