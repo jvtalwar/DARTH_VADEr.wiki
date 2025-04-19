@@ -19,6 +19,7 @@ Assuming all requirements have been satisfied (**including, and especially, [dat
 Eager to get started training your very own VADEr model (and indifferent to the full range of customizations available...*How rude*)? You can use the following (incomplete) config file and training command to match our reported training procedure:
 
 ### Config:
+
 ```yaml 
 dataset:
   SNP_set: #<-- Replace this with path to subset of features for training
@@ -85,6 +86,7 @@ training_summary_path: ../../CSV_Output_Files/PC/5e-4/VADEr_bs4096_lr8e-05_sc-co
 - A completed config example can be found [here](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/Configs/VADEr_Best.yaml).
 
 ### Training 
+
 After config completion, to conduct (single-node) training of VADEr with your finalized/completed configuration use `torchrun`:
 
 ```bash
