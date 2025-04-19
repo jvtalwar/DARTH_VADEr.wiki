@@ -1,3 +1,2 @@
-An overview of all VADEr options and everything needed to train VADEr
-
+This page contains an overview to everything needed to conduct, customize, and train VADEr models from scratch and shows the full capabilities.
 <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
