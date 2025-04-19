@@ -2,6 +2,9 @@
 *The dark side of the Force is a pathway to many abilities some consider to be unnatural*, but I've never been one to shy away from flouting the so-called *"rules"* of conventional modeling, especially if pursuing such a path offers potential to glimpse the hidden horizon that is the latent structure of disease. But to peer beyond that veil (especially without access to a pre-trained **VADEr** model), one must start at the very beginning: training **VADEr** from scratch, parameter by parameter, as the dark magic of deep learning demands.
 
 Of course, even dark magic has prerequisites. **VADEr** depends on fault-tolerant distributed training, which means there are a few **Requirements** which must be satisfied to enable model training:
+
+### Requirements: 
+
  - Access to a *sufficiently large* GPU (ideally more than one) 
    - **Sufficiently large** here meaning enough GPU memory to handle forward and backward passes through VADEr when using Distributed Data Parallel (DDP)
  - Environment Configuration: All dependencies, including Python packages, CUDA drivers, and system libraries must be installed and compatible with VADEr’s training pipeline. 
