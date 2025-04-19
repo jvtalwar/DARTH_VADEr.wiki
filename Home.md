@@ -1,6 +1,6 @@
 ## This is where the fun begins...
 
-Welcome my apprentice, to the DARTH-VADEr documentation! Here we aim to provide you with everything one might need to release our DARTH-VADEr framework on any given problem in SNP-level genotype-to-phenotype modeling. Curious as to the details and intricacies unveiled here?
+*Welcome my apprentice*, to the DARTH-VADEr documentation! Here we aim to provide you with everything one might need to release our DARTH-VADEr framework on any given problem in SNP-level genotype-to-phenotype modeling. Curious as to the details and intricacies unveiled here?
 
 ```diff
 + Training VADEr - A comprehensive overview of VADEr, including supported techniques in data augmentation, architectural adaptability, custom loss formulations, and more!
