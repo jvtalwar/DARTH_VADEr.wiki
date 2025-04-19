@@ -1,5 +1,5 @@
  - [Home](https://github.com/jvtalwar/DARTH_VADEr/wiki)
- - [Training VADEr: Overview & Quick Start](https://github.com/jvtalwar/DARTH_VADEr/wiki/Training-VADEr:-An-Overview)
+ - [Training VADEr: Overview & Quick Start](https://github.com/jvtalwar/DARTH_VADEr/wiki/Training-VADEr:-Overview--&--Quick-Start)
    - Dataloading
    - CONFIG-uring VADEr
      - Keeping the Dark Side in Check: Available Regularizations
