@@ -7,7 +7,7 @@ Let's begin.
 ## What Do I Need?
 
 Let's start with the obvious. To conduct training with VADEr there three key pieces of information one must have on hand:
- 1) Genotypes spanning `n` number of independent datasets (with `n \geq{1}`)
+ 1) Genotypes spanning `n` number of independent datasets (with `n`\geq{1})
  2) Phenotypes for the disease/condition for which you are investigating
  3) Summary statistics 
 - Genotype Files
