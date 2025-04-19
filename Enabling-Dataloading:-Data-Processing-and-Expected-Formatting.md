@@ -37,11 +37,29 @@ To support efficient dataloading and rapid access during training and inference,
 
 Okay well how do we go about constructing these feathers? Well one way would be to pass our candidate feature set PLINK2 as an [extract]https://www.cog-genomics.org/plink/2.0/filter#variant) set, and if relevant (such as for TRAIN/VAL partitions) a subset of individual IDs as a [keep](https://www.cog-genomics.org/plink/2.0/filter#sample) file to generate [raw](https://www.cog-genomics.org/plink/2.0/data#export) files, which return the 0/1/2 feature encoding. Then with allele counts/representations in hand we can easily construct either composite or individual feathers by stacking these raw files across chromosomes and individuals.
 
-A comprehensive example for converting [GRIEVOUS](https://github.com/jvtalwar/GRIEVOUS) `realign`-ed binary files to feather formats can be found in our preprocessing here.
+A comprehensive example for converting [GRIEVOUS](https://github.com/jvtalwar/GRIEVOUS) `realign`-ed binary files to feather formats can be found in our preprocessing here. A few key points to note for these files:
+ - Variants define axis 0 (i.e., the rows), while individuals define axis 1 (i.e., the columns)
+ - Stored feathers are unindexed, but the variant/SNP IDs are stored under a separate column named `index`, so once loaded, files can be easily indexed by variant/SNP ID.
 
-#### Important Considerations:
+#### Which Should I Choose - Composite-Level vs. Individual-Level Feathers: Important Considerations
 
-While  
+There are advantages and disadvantages to each approach. **Composite-level** ensures all your data is in one place (i.e., one file), but given the number of features and individuals in your dataset, likely will prove unwieldily in terms of RAM requirements, especially with distributed training. However, to ease resolve this, we provide custom-options in the VADEr config which will convert a **composite-level** feather to **individual-level** feathers (along with generating other needed information for dataloading) and greatly reduce your memory requirements (i.e., the composite feather will only be read once, by one process, which will perform file conversion, before all processes employ the much more memory-efficient newly generated individual-level genotype records).  
+ 
+Given the above, it might seem preferable to avoid generating a **composite-level** feather altogether, and instead proceed to generating 
+**individual-level** feather files directly. However, this comes with tradeoffs, as required information (for dataloading, VADEr initialization, and full VADEr functionality) generated during the **composite-level** to **individual-level** conversion process, will need to be generated separately. 
+
+Thus, given the above, **we highly recommend formulating composite-level feathers/genotype records and allowing VADEr to handle dataset-level memory efficiency** (unless system constraints limit you otherwise).
+ - If system constraints force you to generate **individual-level** feathers, two additional joblib loadable objects will need to be written to the dataset-level (e.g., TRAIN/VAL/TEST) directories:
+   1) featurePatchSizes.joblib - Maps patch names to the number of variants in a patch
+   2) featurePatchToSNPs.joblib - Maps patch names to the variant IDs in that patch
+ - Moreover, if you take this (i.e., **individual-level** direct approach and would like to experiment with Shifted Patch Tokenization (SPT) with VADEr, this will require a considerable amount of external effort to update feather and intermediary representations.
+
+### Standardizing the Feature Set:
+
+In our training procedure, to improve training convergence (for not only VADEr, but also all other ML baselines) we found it strongly advantageous to standardize feature representations to the training set distribution. That is we computed the mean and standard deviation of all variants in the training set and then [z-scored](https://en.wikipedia.org/wiki/Standard_score) all features according to these training set statistics. Thus **we strongly recommend standardizing all features across all datasets of interest according to training set** (i.e., converting raw allele count 0/1/2 feathers to z-scored allele feathers).
+
+  
+
 
     
 
