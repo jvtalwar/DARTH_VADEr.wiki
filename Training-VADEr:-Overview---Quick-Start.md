@@ -10,6 +10,8 @@ Of course, even dark magic has prerequisites. **VADEr** depends on fault-toleran
  - Environment Configuration: All dependencies, including Python packages, CUDA drivers, and system libraries must be installed and compatible with VADEr’s training pipeline. 
  - [Enabling Dataloading: Data Processing and Expected Formatting](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting)
 
+### Customizing VADEr: 
+
 Assuming all requirements have been satisfied (**including, and especially, data formatting**), you are ready to not only begin your training journey, but also explore and unleash the full-power of the dark side, easily customizing VADEr with a wide-range of supported and available configuration parameters including but not limited to: regularization techniques, architectural adaptations, training procedures, and data augmentations. Curious what we’re talking about? Head over to the [CONFIG-uring VADEr]() page for an overview of the configuration file and how it lets you tweak everything from model architecture to training strategy.
 
 ## Quick Start: 
