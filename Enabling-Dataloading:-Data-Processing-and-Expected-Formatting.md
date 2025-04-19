@@ -51,6 +51,7 @@ Given the above, it might seem preferable to avoid generating a **composite-leve
 Thus, given the above, **we highly recommend formulating composite-level feathers/genotype records and allowing VADEr to handle dataset-level memory efficiency** (unless system constraints limit you otherwise).
  - If system constraints force you to generate **individual-level** feathers, two additional joblib loadable objects will need to be written to the dataset-level (e.g., TRAIN/VAL/TEST) directories:
 
+
    1) `featurePatchSizes.joblib` - Maps patch names to the number of variants in a patch
 <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/patch_sizes.png" width = 300></p>
 
