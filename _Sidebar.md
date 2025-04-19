@@ -2,8 +2,8 @@
  - [Training VADEr: An Overview](https://github.com/jvtalwar/DARTH_VADEr/wiki/Training-VADEr:-An-Overview)
    - Dataloading
    - CONFIG-uring VADEr
-    - Keeping the Dark Side in Check: Available Regularizations
-    - Adapting the Architecture: Setting VADEr and Training Hyperparameters
-    - Expanding the (Data) Galaxy: Supported Data Augmentations
-    - There Are Others: Exploring VADEr's (Remaining) Capabilities 
+     - Keeping the Dark Side in Check: Available Regularizations
+     - Adapting the Architecture: Setting VADEr and Training Hyperparameters
+     - Expanding the (Data) Galaxy: Supported Data Augmentations
+     - There Are Others: Exploring VADEr's (Remaining) Capabilities 
  
