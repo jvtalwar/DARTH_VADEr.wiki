@@ -52,9 +52,11 @@ Thus, given the above, **we highly recommend formulating composite-level feather
  - If system constraints force you to generate **individual-level** feathers, two additional joblib loadable objects will need to be written to the dataset-level (e.g., TRAIN/VAL/TEST) directories:
 
    1) `featurePatchSizes.joblib` - Maps patch names to the number of variants in a patch
+
 <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/patch_sizes.png" width = 300></p>
 
    2) `featurePatchToSNPs.joblib` - Maps patch names to the variant IDs in that patch
+
 <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/patch_To_SNPs.png" width = 300></p>
 
  - Moreover, if you take this (i.e., **individual-level** direct approach and would like to experiment with Shifted Patch Tokenization (SPT) with VADEr, this will require a considerable amount of external effort to update feather and intermediary representations.
