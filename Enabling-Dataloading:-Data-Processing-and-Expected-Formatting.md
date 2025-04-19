@@ -7,7 +7,7 @@ Let's begin.
 ## What Do I Need?
 
 Let's start with the obvious. To conduct training with VADEr there three key pieces of information one must have on hand:
- 1) **Genotypes** spanning `n` number of independent datasets (with `n`≥ 1). File formats can include VCFs or PLINK2 binary file format, though for ease of guaranteeing data quality and consistency outlined in the subsequent subsection, we recommend the latter format. It is strongly recommended that all genotypes have undergone quality control procedures for GWAS/PRS (e.g., see here https://www.nature.com/articles/s41596-020-0353-1#Sec4). 
+ 1) **Genotypes** spanning `n` number of independent datasets (with `n`≥ 1). File formats can include VCFs or PLINK2 binary file format, though for ease of guaranteeing data quality and consistency outlined in the subsequent subsection, we recommend the latter format. It is strongly recommended that all genotypes have undergone quality control procedures for GWAS/PRS (e.g., see [here](https://www.nature.com/articles/s41596-020-0353-1#Sec4). 
  2) Corresponding **phenotype** information for the disease/condition for which you are investigating (for at least the subset of `n` datasets for which TRAINING and VALIDATION will be assessed). 
  3) **Summary statistics** for feature selection
    - These can be either dataset independent summary statistics (such as from a large GWAS meta-analysis), or summary statistics computed on your defined TRAINING set. 
@@ -19,7 +19,7 @@ Okay, I can keep this section short. For however many genotyped datasets you mig
 
 Manually guaranteeing feature indexing and alignment across both your summary statistics and all `n` genotype datasets of interest is a herculean task, capable of overwhelming even the most proficient genomics Jedi. Fortunately, the dark side has a solution and there's a (SNP lord) tool for that: [GRIEVOUS](https://github.com/jvtalwar/GRIEVOUS).
 
-After guaranteeing feature consistency with [GRIEVOUS](https://github.com/jvtalwar/GRIEVOUS) (across your summary statistics and all genotyped datasets - including your TEST set!), you can proceed to file conversion, converting given genotype file formats to the expected VADEr format (feathers).
+After guaranteeing feature consistency with [GRIEVOUS](https://github.com/jvtalwar/GRIEVOUS) (across your summary statistics and all genotyped datasets - **including your TEST set**), you can proceed to file conversion, converting given genotype file formats to the expected VADEr format (feathers).
 
 ## Creating Genotype Records: From VCFs/PLINK(2) Files to Feathers
 
