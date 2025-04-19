@@ -73,4 +73,5 @@ train_and_checkpoint:
   shift_patches: false
   training_summary_path: #<-- Replace with file path (ensure parent directory exists)```
 
+
 <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
