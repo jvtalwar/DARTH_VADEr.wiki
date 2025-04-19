@@ -73,6 +73,11 @@ train_and_checkpoint:
   shift_patches: false
   training_summary_path: #<-- Replace with file path (ensure parent directory exists)
 ```
-
+ - Confused about what is supposed to go in each of the missing dataset parameters (and the expected formatting)? You'll probably want to return to [Enabling Dataloading: Data Processing and Expected Formatting] which documents, not only expected data formatting, but also the role, expectation, and formatting, of files/paths for each of these keys.
+ - `model_checkpoint_path` is a directory to which the k-best (by specified checkpoint metric, here `k = 10` and `metric = Val_AUC`) training snapshots will be saved. These are used for both fault-tolerant distributed training and saving the best performing VADEr model.
+- training_summary_path: This is a file path containing a summary of all VADEr training statistics (e.g., Train and Val losses, Accuracy, AUC). Ensure the parent directory exists. 
+  - For example below, the parent directory `../../CSV_Output_Files/PC/5e-4/` exists and am creating a training summary file name with all relevant model hyperparameters (`VADEr_bs4096_lr8e-05_sc-cosine_with_warmup_wu95_clip10_dim768_mlp4_bl12_he12_pd0.2_md0.2_ag-cls_cls-learnable_act-True_at-MHA-LT_nr-8_ffAct-SwiGLU_mask-None_spt-False_pln-False_wd0.1_b2-0.99_nm-z_clumped.tsv``): ```yaml
+training_summary_path: ../../CSV_Output_Files/PC/5e-4/VADEr_bs4096_lr8e-05_sc-cosine_with_warmup_wu95_clip10_dim768_mlp4_bl12_he12_pd0.2_md0.2_ag-cls_cls-learnable_act-True_at-MHA-LT_nr-8_ffAct-SwiGLU_mask-None_spt-False_pln-False_wd0.1_b2-0.99_nm-z_clumped.tsv```
+- A completed config example can be found [here](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/Configs/VADEr_Best.yaml).
 
 <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
