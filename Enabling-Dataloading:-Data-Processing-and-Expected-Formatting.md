@@ -37,7 +37,7 @@ To support efficient dataloading and rapid access during training and inference,
 
 Okay well how do we go about constructing these feathers? Well one way would be to pass our candidate feature set PLINK2 as an [extract]https://www.cog-genomics.org/plink/2.0/filter#variant) set, and if relevant (such as for TRAIN/VAL partitions) a subset of individual IDs as a [keep](https://www.cog-genomics.org/plink/2.0/filter#sample) file to generate [raw](https://www.cog-genomics.org/plink/2.0/data#export) files, which return the 0/1/2 feature encoding. Then with allele counts/representations in hand we can easily construct either composite or individual feathers by stacking these raw files across chromosomes and individuals.
 
-A comprehensive example for converting [GRIEVOUS](https://github.com/jvtalwar/GRIEVOUS) `realign`-ed binary files to feather formats can be found in our preprocessing here. A few key points to note for these files:
+A comprehensive example for converting [GRIEVOUS](https://github.com/jvtalwar/GRIEVOUS) `realign`-ed binary files to feather formats can be found in our preprocessing [here](https://github.com/jvtalwar/DARTH_VADEr/tree/main/Preprocessing/Feather_Generation). A few key points to note for these files:
  - Variants define axis 0 (i.e., the rows), while individuals define axis 1 (i.e., the columns)
  - Stored feathers are unindexed, but the variant/SNP IDs are stored under a separate column named `index`, so once loaded, files can be easily indexed by variant/SNP ID.
 
