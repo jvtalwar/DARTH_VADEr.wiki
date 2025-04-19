@@ -13,8 +13,7 @@ Assuming all requirements have been satisfied (**including, and especially, data
 
 Eager to get started training your very own VADEr model (and indifferent to the full range of customizations available...*How rude*)? You can use the following (incomplete) config file to match our reported training procedure:
 
-<pre> ```yaml 
-dataset:
+<pre> ```yaml dataset:
   SNP_set: ../../Data/snps/extract/PC/ellipse-ukb.5e-04.extract.txt
   age_train_stats: ../../Data/TrainingSetStatistics/ELLIPSE/TrainingSetAgeStats.pkl
   cached_training_feather_path: ../../Data/FeatherWritePath/PC/No_Sparsity_Threshold/5e-4/Train_Clumped
@@ -66,8 +65,7 @@ train_and_checkpoint:
   scheduler: cosine_with_warmup
   scheduler_warmup_steps: 95
   shift_patches: false
-  training_summary_path: ../../CSV_Output_Files/PC/5e-4/67_VADEr_bs4096_lr8e-05_sc-cosine_with_warmup_wu95_clip10_dim768_mlp4_bl12_he12_pd0.2_md0.2_ag-cls_cls-learnable_act-True_at-MHA-LT_nr-8_ffAct-SwiGLU_mask-None_spt-False_pln-False_wd0.1_b2-0.99_nm-z_clumped.tsv
-``` </pre> 
+  training_summary_path: ../../CSV_Output_Files/PC/5e-4/67_VADEr_bs4096_lr8e-05_sc-cosine_with_warmup_wu95_clip10_dim768_mlp4_bl12_he12_pd0.2_md0.2_ag-cls_cls-learnable_act-True_at-MHA-LT_nr-8_ffAct-SwiGLU_mask-None_spt-False_pln-False_wd0.1_b2-0.99_nm-z_clumped.tsv``` </pre> 
 
 
 This page contains an overview to everything needed to conduct, customize, and train VADEr models from scratch and shows the full capabilities.
