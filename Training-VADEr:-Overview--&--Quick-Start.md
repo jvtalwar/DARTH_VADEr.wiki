@@ -1,6 +1,4 @@
 ## Overview: 
-<p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
-
 *The dark side of the Force is a pathway to many abilities some consider to be unnatural*, but I've never been one to shy away from flouting the so-called *"rules"* of conventional modeling, especially if pursuing such a path offers potential to glimpse the hidden horizon that is the latent structure of disease. But to peer beyond that veil (especially without access to a pre-trained **VADEr** model), one must start at the very beginning: training **VADEr** from scratch, parameter by parameter, as the dark magic of deep learning demands.
 
 Of course, even dark magic has prerequisites. **VADEr** depends on fault-tolerant distributed training, which means there are a few **Requirements** which must be satisfied to enable model training.
