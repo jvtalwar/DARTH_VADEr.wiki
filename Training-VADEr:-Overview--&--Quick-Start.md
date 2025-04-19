@@ -84,7 +84,7 @@ training_summary_path: ../../CSV_Output_Files/PC/5e-4/VADEr_bs4096_lr8e-05_sc-co
 
 - A completed config example can be found [here](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/Configs/VADEr_Best.yaml).
 
-To conduct (single-node) training of VADEr with your finalized/completed configuration use `torchrun`:
+After config completion, to conduct (single-node) training of VADEr with your finalized/completed configuration use `torchrun`:
 
 ```bash
 torchrun --standalone --nproc_per_node=gpu VADEr/src/MakeItTrain.py --config_path PATH_TO_CONFIG 
