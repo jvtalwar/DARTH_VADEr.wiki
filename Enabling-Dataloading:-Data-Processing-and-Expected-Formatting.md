@@ -60,7 +60,7 @@ Thus, given the above, **we highly recommend formulating composite-level feather
    <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/patch_To_SNPs.png" width="300"></p>
 
 
- - Moreover, if you take this (i.e., **individual-level** direct approach and would like to experiment with Shifted Patch Tokenization (SPT) with VADEr, this will require a considerable amount of external effort to update feather and intermediary representations.
+ - Moreover, if you take this (i.e., **individual-level**) direct approach and would like to experiment with Shifted Patch Tokenization (SPT) with VADEr, this will require a considerable amount of external effort to update feather and intermediary representations.
 
 ### Standardizing the Feature Set:
 
