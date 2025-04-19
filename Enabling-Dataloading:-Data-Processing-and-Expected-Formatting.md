@@ -33,6 +33,18 @@ Finally, before proceeding to feather formulation, it is important to be cogniza
 
 ### Formulating Feathers:
 
+To support efficient dataloading and rapid access during training and inference, genotypes are passed to VADEr in the feather file format. Specifically, genotypes are converted from their VCF/PLINK(2) binary file format to feather files, either at the **composite-level** (i.e., a single feather file containing at least all TRAIN AND VALIDATION individuals; TEST set individuals can also be concatenated here, though for memory efficiency we highly recommend employing a separate feather) or **individual-level**, with directories for each desired dataset partition (e.g, TRAIN, VAL, TEST) containing individual feather files, one for each individual in the dataset.
+
+Okay well how do we go about constructing these feathers? Well one way would be to pass our candidate feature set PLINK2 as an [extract]https://www.cog-genomics.org/plink/2.0/filter#variant) set, and if relevant (such as for TRAIN/VAL partitions) a subset of individual IDs as a [keep](https://www.cog-genomics.org/plink/2.0/filter#sample) file to generate [raw](https://www.cog-genomics.org/plink/2.0/data#export) files, which return the 0/1/2 feature encoding. Then with allele counts/representations in hand we can easily construct either composite or individual feathers by stacking these raw files across chromosomes and individuals.
+
+A comprehensive example for converting [GRIEVOUS](https://github.com/jvtalwar/GRIEVOUS) `realign`-ed binary files to feather formats can be found in our preprocessing here.
+
+#### Important Considerations:
+
+While  
+
+    
+
 
 
 - z-score
