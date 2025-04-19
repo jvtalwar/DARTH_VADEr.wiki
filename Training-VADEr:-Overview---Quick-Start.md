@@ -13,19 +13,19 @@ Assuming all requirements have been satisfied (**including, and especially, data
 
 Eager to get started training your very own VADEr model (and indifferent to the full range of customizations available...*How rude*)? You can use the following (incomplete) config file to match our reported training procedure:
 
+
 ```yaml 
 dataset:
-  SNP_set: ../../Data/snps/extract/PC/ellipse-ukb.5e-04.extract.txt
-  age_train_stats: ../../Data/TrainingSetStatistics/ELLIPSE/TrainingSetAgeStats.pkl
-  cached_training_feather_path: ../../Data/FeatherWritePath/PC/No_Sparsity_Threshold/5e-4/Train_Clumped
-  cached_val_feather_path: ../../Data/FeatherWritePath/PC/No_Sparsity_Threshold/5e-4/Val_Clumped
-  complete_dataset_file_path: ../../Data/ellipse/table/ellipse-ukb.5e-04.zscored.feather
-  consistent_maf_SNPs: ../../Data/snps/extract/PC/QCed_SNP_Sets/LD_Clumped_r2_0.8.txt
-  patch_mapping_path: ../../Data/Patches_To_Features/250kb/5e-04_250kb_DistanceClumps.pkl
-  patch_to_chrom_mapping: ../../Data/Patch_To_Chrom_Mapping/250kb/5e-04_250kb_PositionalMaps.tsv
-  pheno_path: ../../Data/PhenosAndIDs/PC/ellipse.pheno.tsv
-  train_IDs: ../../Data/PhenosAndIDs/PC/ellipse_train_ids.txt
-  val_IDs: ../../Data/PhenosAndIDs/PC/ellipse_val_ids.txt
+  SNP_set: #<-- Replace this with path to subset of features for training
+  age_train_stats: #<-- Replace this with path to joblib loadable object containing training set age statistics 
+  cached_training_feather_path: #<-- Replace this with directory to which individual TRAINING SET feather can be/are written 
+  cached_val_feather_path: #<-- Replace this with directory to which individual VALIDATION SET feather can be/are written
+  complete_dataset_file_path: #<-- Replace this with file path to full-dataset (i.e. TRAIN and VAL) feather
+  consistent_maf_SNPs: #<-- (Optional) Delete or replace with subset of SNP_set to further constrain feature space
+  patch_mapping_path: #<-- Replace with file path to joblib loadable object containing a mapping of patches to SNPs
+  pheno_path: #<-- Replace with file path to full-dataset (i.e. TRAIN and VAL) phenotype information
+  train_IDs: #<-- Replace with file path to TRAINING SET IDs 
+  val_IDs: #<-- Replace with file path to Validation SET IDs 
 model_params:
   age_inclusion: false
   aggregation: cls
@@ -60,19 +60,12 @@ train_and_checkpoint:
   loss: st_cross_entropy
   lr: 8.0e-05
   masking: null
-  model_checkpoint_path: ../../Models/PC/5e-4/67_VADEr_bs4096_lr8e-05_sc-cosine_with_warmup_wu95_clip10_dim768_mlp4_bl12_he12_pd0.2_md0.2_ag-cls_cls-learnable_act-True_at-MHA-LT_nr-8_ffAct-SwiGLU_mask-None_spt-False_pln-False_wd0.1_b2-0.99_nm-z_clumped
+  model_checkpoint_path: #<-- Replace with directory to which want k-best training snapshots saved
   num_training_steps: 115
   num_workers: 8
   scheduler: cosine_with_warmup
   scheduler_warmup_steps: 95
   shift_patches: false
-  training_summary_path: ../../CSV_Output_Files/PC/5e-4/67_VADEr_bs4096_lr8e-05_sc-cosine_with_warmup_wu95_clip10_dim768_mlp4_bl12_he12_pd0.2_md0.2_ag-cls_cls-learnable_act-True_at-MHA-LT_nr-8_ffAct-SwiGLU_mask-None_spt-False_pln-False_wd0.1_b2-0.99_nm-z_clumped.tsv```
-
-
-This page contains an overview to everything needed to conduct, customize, and train VADEr models from scratch and shows the full capabilities.
-
-
-
-Hopefully, given your attendance here, you feel similarly, but if not I hope at least to have piqued your curiosity. 
+  training_summary_path: #<-- Replace with file path (ensure parent directory exists)```
 
 <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
