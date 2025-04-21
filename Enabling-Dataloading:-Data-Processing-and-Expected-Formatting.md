@@ -7,7 +7,7 @@ Let's begin.
 ## What Do I Need?
 
 Let's start with the obvious. To conduct training with VADEr there three key pieces of information one must have on hand:
- 1) **Genotypes** spanning `n` number of independent datasets (with `n`≥ 1). File formats can include VCFs or PLINK2 binary file format, though for ease of guaranteeing data quality and consistency outlined in the subsequent subsection, we recommend the latter format. It is strongly recommended that all genotypes have undergone quality control procedures for GWAS/PRS (e.g., see [here](https://www.nature.com/articles/s41596-020-0353-1#Sec4). 
+ 1) **Genotypes** spanning `n` number of independent datasets (with `n`≥ 1). File formats can include VCFs or PLINK2 binary file format, though for ease of guaranteeing data quality and consistency outlined in the subsequent subsection, we recommend the latter format. It is strongly recommended that all genotypes have undergone quality control procedures for GWAS/PRS (e.g., see [here](https://www.nature.com/articles/s41596-020-0353-1#Sec4)). 
  2) Corresponding **phenotype** information for the disease/condition for which you are investigating (for at least the subset of `n` datasets for which TRAINING and VALIDATION will be assessed). 
  3) **Summary statistics** for feature selection
    - These can be either dataset independent summary statistics (such as from a large GWAS meta-analysis), or summary statistics computed on your defined TRAINING set. 
@@ -68,4 +68,4 @@ In our training procedure, to improve training convergence (for not only VADEr, 
 
 ## Mapping Variants to Patches:
 
-After having created your (hopefully z-scored) feather files for all datasets of interest ... 
+After having created your (hopefully z-scored) feather files for all datasets of interest, the next thing you'll need to do is generate feature-to-patch mappings (recall VADEr embeds/projects all variants in a given `patch_window_length`, for which patch density is variable, to a regional representation). To generate these mappings, you can use our provided [Generating VADEr Patch Mappings Notebook](https://github.com/jvtalwar/DARTH_VADEr/blob/main/Preprocessing/Notebooks/Generate_VADEr_Patches.ipynb).
