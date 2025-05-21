@@ -69,3 +69,21 @@ In our training procedure, to improve training convergence (for not only VADEr, 
 ## Mapping Variants to Patches:
 
 After having created your (hopefully z-scored) feather files for all datasets of interest, the next thing you'll need to do is generate feature-to-patch mappings (recall VADEr embeds/projects all variants in a given `patch_window_length`, for which patch density is variable, to a regional representation). To generate these mappings, you can use our provided [Generating VADEr Patch Mappings Notebook](https://github.com/jvtalwar/DARTH_VADEr/blob/main/Preprocessing/Notebooks/Generate_VADEr_Patches.ipynb).
+
+## Formatting Phenotypes:
+
+With genotype processing and the generation of required accessory files for VADEr compatibility complete, we can proceed to discussing how 
+phenotypes should be formatted for input. 
+
+Phenotypes should be stored in a tab-separated value (tsv) file containing at the minimum the following columns: {`#IID, AGE, PHENOTYPE, FAMILY_HISTORY, ANCESTRY`}. It is recommended that phenotypes for all `n` datasets under investigation in your study be compiled into a single file. However, if desired you may have as many phenotype files as desired, with the following exception: all TRAINING and VALIDATION set phenotypes should be represented in a single phenotype file. If you partition phenotypes across files and employ multitask training with both `PHENOTYPE` and `ANCESTRY` (i.e., by setting VADEr's `train_and_checkpoint` parameter `loss` to `mt_cross_entropy`), there are certain additional QC steps you will need to follow to ensure training and inference works as expected. These details are elaborated below under `ANCESTRY` specifications. 
+
+`#IID`: This represents the set of unique identifiers (or IDs) for individuals in your dataset. When defining training or validation set partitions, these should contain a subset of the unique identifiers found in this column.
+
+`AGE`: As you can likely infer, this corresponds to the age of an individual in your dataset. This column can be filled with dummy values (or left empty) if you do not want to include or experiment with age as a covariate in your study. However, if you do, it is required that all values be observed (i.e., that there are no missing values) and ideally, for cases, this value corresponds to the age of onset (or barring that age of diagnosis). 
+ - If you would like to include age as a covariate with VADEr, you will also need to generate a joblib loadable object (specifically a dictionary) which contains the following TRAINING set statistics: {`mu`: mean TRAINING set age, `sigma`: TRAINING set age standard deviation, `maxAge`: the oldest age found in the TRAINING set, `minAge`: the youngest age found in the TRAINING set}. 
+
+`PHENOTYPE`: This corresponds to the CASE/CONTROL status of an individual. **VADEr expects CONTROLS to be encoded as a 0 and CASES to be encoded as a 1.** However, any numerical assignment of values for CASES and CONTROLS can be handled by VADEr provided that the CASE encoding exceeds the CONTROL encoding by 1 (e.g., the [PLINK phenotype encoding](https://www.cog-genomics.org/plink/1.9/input) of 1 for CONTROLS and 2 for CASES if also fine). 
+
+`ANCESTRY`: This value corresponds to a unique string identifier
+
+`FAMILY_HISTORY`: Though expected in the phenotype file, this column can be filled with dummy value or left empty as information here is not used by VADEr.
