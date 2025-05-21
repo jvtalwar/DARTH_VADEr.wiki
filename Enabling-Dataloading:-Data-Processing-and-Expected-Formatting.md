@@ -88,3 +88,5 @@ Phenotypes should be stored in a tab-separated value (tsv) file containing at th
  - NOTE: If you have multiple different phenotype files (as opposed to one composite phenotype file for all `n` datasets under investigation as we recommend), you will need to ensure all phenotype files have the full range of ancestries represented. For example if your TRAINING and VALIDATION phenotype file has only `EUR` and `AFR` ancestries and your TEST set phenotype file has only `EUR` and `SAS` ancestries, then each phenotype file will need a dummy row added containing the missing ancestry encoding for that dataset (e.g., `SAS` in the TRAINING and VALIDATION phenotype file in this example). Note this dummy value will not be used in any way by VADEr, it simply guarantees prediction consistency across datasets.
 
 `FAMILY_HISTORY`: Though expected in the phenotype file, this column can be filled with dummy value or left empty as information here is not used by VADEr.
+
+An example of a properly formatted phenotype file can be found below:
