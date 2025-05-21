@@ -89,4 +89,4 @@ Phenotypes should be stored in a tab-separated value (tsv) file containing at th
 
 `FAMILY_HISTORY`: Though expected in the phenotype file, this column can be filled with dummy value or left empty as information here is not used by VADEr.
 
-An example of a properly formatted phenotype file can be found here.
+An example of a properly formatted phenotype file can be found [here](https://github.com/jvtalwar/DARTH_VADEr/blob/main/Data/Examples/SITH_Example_Phenotypes.tsv).
