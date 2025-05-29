@@ -29,6 +29,7 @@ dataset:
   complete_dataset_file_path: #<-- Replace this with file path to full-dataset (i.e. TRAIN and VAL) feather
   consistent_maf_SNPs: #<-- (Optional) Delete or replace with subset of SNP_set to further constrain feature space
   patch_mapping_path: #<-- Replace with file path to joblib loadable object containing a mapping of patches to SNPs
+  patch_to_chrom_mapping: #<-- (Optional) Path to joblib loadable object containing mapping of patch identifiers to specific chromosome; needed only if employing chromosomal masking.   
   pheno_path: #<-- Replace with file path to full-dataset (i.e. TRAIN and VAL) phenotype information
   train_IDs: #<-- Replace with file path to TRAINING SET IDs 
   val_IDs: #<-- Replace with file path to Validation SET IDs 
@@ -45,6 +46,7 @@ Descriptions of the `dataset` subfields are provided below:
  - `consistent_maf_SNPs`: This is an optional `dataset` key, for which one can provide a subset of the features defined in `SNP_set` to further reduce the feature space. This subset will then be used to filter the originally defined `SNP_set` to a constrained feature set (if desired). The value for this key, like for `SNP_set` should be a file path, and the format of this file should be the same as for `SNP_set`. 
  - `patch_mapping_path`: The value for this key defines the path to the patch-to-feature mapping generated for your given feature set. If you employed our [provided notebook](https://github.com/jvtalwar/DARTH_VADEr/blob/main/Preprocessing/Notebooks/Generate_VADEr_Patches.ipynb) for mapping variants to patches, the `patch_mapping_path` file will end with `DistanceClumps.joblib`. 
    - If you did not use our provided notebook to generate this patch mapping, be aware that the expectation of this file is a joblib loadable object (specifically a dictionary) for which patches are keys named "clump##" and corresponding features found in each patch are the values (contained in a list/tuple).  
+ - `patch_to_chrom_mapping`: 
  - `pheno_path`: The value provided for this key should be the path to your [phenotype file](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#formatting-phenotypes), which at minimum should contain all phenotype information for all training set AND validation set individuals. 
 
 
