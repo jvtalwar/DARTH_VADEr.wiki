@@ -37,7 +37,7 @@ dataset:
 
 Descriptions of the `dataset` subfields are provided below:
  - `SNP_set`: Here you should provide the file path to your [feature set](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#defining-the-feature-set).  
-   - **NOTE**: During training VADEr also expects a file named **InvalidSNPs.txt** to be found. Here you can include any SNPs in your `SNP_set` for which you would like to omit (such as those that are constant throughout the training set or missing in a certain subset of individuals). The format of this file is the same as that of your `SNP_set`, with each feature to be omitted listed on a separate line. If you do not wish to omit any features, an empty file with the name **InvalidSNPs.txt** is all that is needed.
+   - **NOTE**: During training VADEr also expects a file named **InvalidSNPs.txt** to be found in the same directory as your specified `SNP_set`. Here you can include any features in your `SNP_set` for which you would like to omit (such as those that are constant throughout the training set or missing in a certain subset of individuals). The format of this file is the same as that of your `SNP_set`, with each feature to be omitted listed on a separate line. If you do not wish to omit any features, an empty file with the name **InvalidSNPs.txt** is all that is needed.
  - `age_train_stats`: 
  
 
