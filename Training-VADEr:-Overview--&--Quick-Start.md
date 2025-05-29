@@ -1,7 +1,7 @@
 ## Overview: 
 *The dark side of the Force is a pathway to many abilities some consider to be unnatural*, but I've never been one to shy away from flouting the so-called *"rules"* of conventional modeling, especially if pursuing such a path offers potential to glimpse the hidden horizon that is the latent structure of disease. But to peer beyond that veil (especially without access to a pre-trained **VADEr** model), one must start at the very beginning: training **VADEr** from scratch, parameter by parameter, as the dark magic of deep learning demands.
 
-Of course, even dark magic has prerequisites. **VADEr** depends on fault-tolerant distributed training, which means there are a few **Requirements** which must be satisfied to enable model training.
+Of course, even dark magic has prerequisites. **VADEr** employs fault-tolerant distributed training, which means there are a few **Requirements** which must be satisfied to enable model training.
 
 ### Requirements: 
 
@@ -74,7 +74,7 @@ train_and_checkpoint:
   shift_patches: false
   training_summary_path: #<-- Replace with file path (ensure parent directory exists)
 ```
- - Confused about what is supposed to go in each of the missing dataset parameters (and the expected formatting)? You'll probably want to return to [Enabling Dataloading: Data Processing and Expected Formatting](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting) which documents, not only expected data formatting, but also the role, expectation, and formatting, of files/paths for each of these keys. 
+ - Confused about what is supposed to go in each of the missing `dataset` parameters (and the expected formatting)? You'll probably want to return to [Enabling Dataloading: Data Processing and Expected Formatting](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting) which documents, not only expected data formatting, but also the role, expectation, and formatting, of files/paths for each of these keys. 
  - **Nota Bene**: Here the effective batch size (`batch_size` x `gradient_accumulation`) is PER GPU. So when conducting training across 4 GPUs the total effective batch size is 4096. If training with a different number of GPUs (i.e., you have more or less than 4 GPUs) or GPUs with more/less memory, scale `batch_size` and `gradient_accumulation` accordingly. 
  - `model_checkpoint_path` is a directory to which the k-best (by specified checkpoint metric, here `k = 10` and `metric = Val_AUC`) training snapshots will be saved. These are used for both fault-tolerant distributed training and saving the best performing VADEr model.
 - `training_summary_path`: This is a file path containing a summary of all VADEr training statistics (e.g., Train and Val losses, Accuracy, AUC). Ensure the parent directory exists. 
