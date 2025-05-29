@@ -33,8 +33,7 @@ dataset:
   train_IDs: #<-- Replace with file path to TRAINING SET IDs 
   val_IDs: #<-- Replace with file path to Validation SET IDs 
   sparse_patch_threshold: 0 #<-- (Optional) omit patches with SNPs with a density at or below this threshold
-```
-<!-- End of code block above -->
+```eee
 
 
 Descriptions of the `dataset` subfields are provided below
