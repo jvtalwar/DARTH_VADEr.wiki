@@ -18,7 +18,7 @@ Below we provide a description of each primary component's encapsulation and sub
 
 ## `dataset`:
 
-The `dataset` component of the VADEr config is where dataset file path specifications are defined and further feature filtering (if desired) are enabled. All subfields within the `dataset` component fall under the conceptual category of `Dataloading`. An example of the `dataset`
+The `dataset` component of the VADEr config is where dataset file path specifications are defined and further feature filtering (if desired) are enabled. All subfields within the `dataset` component fall under the conceptual category of `Dataloading`. An example of the `dataset` component within the VADEr config is as follows:
 
 ```yaml 
 dataset:
