@@ -43,7 +43,9 @@ Descriptions of the `dataset` subfields are provided below:
    - Specifying these paths is strongly recommended, but is optional if RAM is not a limiting factor.
  - `complete_dataset_file_path`: Path to the composite-level genotype feather file, containing genotype representations for all training and validation set individuals. 
  - `consistent_maf_SNPs`: This is an optional `dataset` key, for which one can provide a subset of the features defined in `SNP_set` to further reduce the feature space. This subset will then be used to filter the originally defined `SNP_set` to a constrained feature set (if desired). The value for this key, like for `SNP_set` should be a file path, and the format of this file should be the same as for `SNP_set`. 
-
+ - `patch_mapping_path`: The value for this key defines the path to the patch-to-feature mapping generated for your given feature set. If you employed our [provided notebook](https://github.com/jvtalwar/DARTH_VADEr/blob/main/Preprocessing/Notebooks/Generate_VADEr_Patches.ipynb) for mapping variants to patches, the `patch_mapping_path` file will end with `DistanceClumps.joblib`. 
+   - If you did not use our provided notebook to generate this patch mapping, be aware that the expectation of this file is a joblib loadable object (specifically a dictionary) for which patches are keys named "clump##" and corresponding features found in each patch are the values (contained in a list/tuple).  
+ - `pheno_path`: 
 
 
 
