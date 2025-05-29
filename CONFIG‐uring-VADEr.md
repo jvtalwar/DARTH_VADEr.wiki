@@ -36,12 +36,10 @@ dataset:
 ```
 
 
-Descriptions of the `dataset` subfields are provided below:
+Descriptions of the `dataset` subfields are provided below
  - 
 
 
-
-specifies all file paths needed for enabling `Dataloading`.
 
 
 <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
