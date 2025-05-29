@@ -1,4 +1,4 @@
-## The VADEr Config: Overview
+## The VADEr Config: An Overview
 
 Rather than hard-coding architectural details and training procedures, we instead expose them through a human-readable [YAML](https://www.cloudbees.com/blog/yaml-tutorial-everything-you-need-get-started) config that effectively functions as an abstraction layer and acts as your personal API for model development and experimentation.
 
@@ -34,6 +34,7 @@ dataset:
   val_IDs: #<-- Replace with file path to Validation SET IDs 
   sparse_patch_threshold: 0 #<-- (Optional) omit patches with SNPs with a density at or below this threshold
 ```
+
 
 Descriptions of the `dataset` subfields are provided below:
  - 
