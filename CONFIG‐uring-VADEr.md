@@ -35,8 +35,8 @@ dataset:
   sparse_patch_threshold: 0 #<-- (Optional) omit patches with SNPs with a density at or below this threshold
 ```
 
-Descriptions of the dataset subfields are provided below
- - 
+Descriptions of the `dataset` subfields are provided below:
+ 
 
 
 
