@@ -42,8 +42,7 @@ Descriptions of the `dataset` subfields are provided below:
  - `cached_training_feather_path` and `cached_val_feather_path`: Specifying these keys within the `dataset` component will direct VADEr to create (or utilize) individual-level feather files from a composite-level feather for improved memory efficiency during training (as we recommend - for more details see [here](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#which-should-i-choose---composite-level-vs-individual-level-feathers-important-considerations)). The provided values for these keys should be a directory, to which individual-level training and validation set feather files will be written (from the composite-level feather specified by `complete_dataset_file_path`). **Note that this directory should be empty for each new feature set under investigation**, but can be reused for different trials/experiments within a feature set.
    - Specifying these paths is strongly recommended, but is optional if RAM is not a limiting factor.
  - `complete_dataset_file_path`: Path to the composite-level genotype feather file, containing genotype representations for all training and validation set individuals. 
- - consistent_maf_SNPs: 
-
+ - `consistent_maf_SNPs`: This is an optional `dataset` key, for which one can provide a subset of the features defined in `SNP_set` to further reduce the feature space. This subset will then be used to filter the originally defined `SNP_set` to a constrained feature set (if desired). The value for this key, like for `SNP_set` should be a file path, and the format of this file should be the same as for `SNP_set`. 
 
 
 
