@@ -18,4 +18,29 @@ Below we provide a description of each primary component's encapsulation and sub
 
 ## `dataset`:
 
+The `dataset` component of the VADEr config is where dataset file path specifications are defined and further feature filtering (if desired) are enabled. All subfields within the `dataset` component fall under the conceptual category of `Dataloading`. An example of the `dataset`
+
+```yaml 
+dataset:
+  SNP_set: #<-- Replace this with path to subset of features for training
+  age_train_stats: #<-- Replace this with path to joblib loadable object containing training set age statistics 
+  cached_training_feather_path: #<-- Replace this with directory to which individual TRAINING SET feather can be/are written 
+  cached_val_feather_path: #<-- Replace this with directory to which individual VALIDATION SET feather can be/are written
+  complete_dataset_file_path: #<-- Replace this with file path to full-dataset (i.e. TRAIN and VAL) feather
+  consistent_maf_SNPs: #<-- (Optional) Delete or replace with subset of SNP_set to further constrain feature space
+  patch_mapping_path: #<-- Replace with file path to joblib loadable object containing a mapping of patches to SNPs
+  pheno_path: #<-- Replace with file path to full-dataset (i.e. TRAIN and VAL) phenotype information
+  train_IDs: #<-- Replace with file path to TRAINING SET IDs 
+  val_IDs: #<-- Replace with file path to Validation SET IDs 
+  sparse_patch_threshold: 0 #<-- (Optional) omit patches with SNPs with a density at or below this threshold
+```
+
+Descriptions of the `dataset` subfields are provided below:
+ - 
+
+
+
+specifies all file paths needed for enabling `Dataloading`.
+
+
 <p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
