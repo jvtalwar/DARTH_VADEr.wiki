@@ -9,7 +9,7 @@ There are four primary components to every VADEr config and within each, you'll 
  - `optimizer_params`
  - `train_and_checkpoint`
 
-Below we provide a description of each primary component's encapsulation and subfields, along with subfield functional bucket(s) within the VADEr training procedure. These conceptual categories are as follows:
+Below we provide a description of each primary component's encapsulation and subfields, along with functional bucket(s) to which each subfield maps within the VADEr training procedure. These conceptual categories are as follows:
  - `Dataloading`
  - `Training and Architecture` 
  - `Regularization`
