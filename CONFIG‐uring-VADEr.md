@@ -51,7 +51,7 @@ Descriptions of the `dataset` subfields are provided below:
  - `train_IDs`: 
  - `val_IDs`: 
  - `sparse_patch_threshold`: Optional key for which an integer numerical value can be provided. Specifically, for a value `v` specified here, only patches with a SNP density >= `v` will be included in VADEr. Default: 0.
-  - For example if one were to set `sparse_patch_threshold: 3`, then only those patches for which 3 or more features are contained will be included in VADEr.
+   - For example if one were to set `sparse_patch_threshold: 3`, then only those patches for which 3 or more features are contained will be included in VADEr.
 
 
 
