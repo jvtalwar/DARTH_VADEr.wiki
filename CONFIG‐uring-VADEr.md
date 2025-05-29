@@ -48,6 +48,10 @@ Descriptions of the `dataset` subfields are provided below:
    - If you did not use our provided notebook to generate this patch mapping, be aware that the expectation of this file is a joblib loadable object (specifically a dictionary) for which patches are keys named "clump##" and corresponding features found in each patch are the values (contained in a list/tuple).  
  - `patch_to_chrom_mapping`: 
  - `pheno_path`: The value provided for this key should be the path to your [phenotype file](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#formatting-phenotypes), which at minimum should contain all phenotype information for all training set AND validation set individuals. 
+ - `train_IDs`: 
+ - `val_IDs`: 
+ - `sparse_patch_threshold`: Optional key for which an integer numerical value can be provided. Specifically, for a value `v` specified here, only patches with a SNP density >= `v` will be included in VADEr. Default: 0.
+  - For example if one were to set `sparse_patch_threshold: 3`, then only those patches for which 3 or more features are contained will be included in VADEr.
 
 
 
