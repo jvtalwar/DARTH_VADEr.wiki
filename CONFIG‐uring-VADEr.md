@@ -41,6 +41,9 @@ Descriptions of the `dataset` subfields are provided below:
  - `age_train_stats`: Path to joblib loadable object containing TRAINING set age statistics. This object is required regardless of whether including AGE as a covariate with VADEr, though object values can be populated dummy values in instances when age inclusion is not required/desired. For more details about this object, its purpose, see the bullet point under `AGE` in [Formatting Phenotypes](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#formatting-phenotypes).
  - `cached_training_feather_path` and `cached_val_feather_path`: Specifying these keys within the `dataset` component will direct VADEr to create (or utilize) individual-level feather files from a composite-level feather for improved memory efficiency during training (as we recommend - for more details see [here](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#which-should-i-choose---composite-level-vs-individual-level-feathers-important-considerations)). The provided values for these keys should be a directory, to which individual-level training and validation set feather files will be written (from the composite-level feather specified by `complete_dataset_file_path`). **Note that this directory should be empty for each new feature set under investigation**, but can be reused for different trials/experiments within a feature set.
    - Specifying these paths is strongly recommended, but is optional if RAM is not a limiting factor.
+ - `complete_dataset_file_path`: Path to the composite-level genotype feather file, containing genotype representations for all training and validation set individuals. 
+ - consistent_maf_SNPs: 
+
 
 
 
