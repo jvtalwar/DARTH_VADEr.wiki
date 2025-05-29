@@ -24,8 +24,8 @@ The `dataset` component of the VADEr config is where dataset file path specifica
 dataset:
   SNP_set: #<-- Replace this with path to subset of features for training
   age_train_stats: #<-- Replace this with path to joblib loadable object containing training set age statistics 
-  cached_training_feather_path: #<-- Replace this with directory to which individual TRAINING SET feather can be/are written 
-  cached_val_feather_path: #<-- Replace this with directory to which individual VALIDATION SET feather can be/are written
+  cached_training_feather_path: #<-- (Optional) Replace this with directory to which individual TRAINING SET feather can be/are written 
+  cached_val_feather_path: #<-- (Optional) Replace this with directory to which individual VALIDATION SET feather can be/are written
   complete_dataset_file_path: #<-- Replace this with file path to full-dataset (i.e. TRAIN and VAL) feather
   consistent_maf_SNPs: #<-- (Optional) Delete or replace with subset of SNP_set to further constrain feature space
   patch_mapping_path: #<-- Replace with file path to joblib loadable object containing a mapping of patches to SNPs
@@ -38,8 +38,9 @@ dataset:
 Descriptions of the `dataset` subfields are provided below:
  - `SNP_set`: Here you should provide the file path to your [feature set](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#defining-the-feature-set).  
    - **NOTE**: During training VADEr also expects a file named **InvalidSNPs.txt** to be found in the same directory as your specified `SNP_set`. Here you can include any features in your `SNP_set` for which you would like to omit (such as those that are constant throughout the training set or missing in a certain subset of individuals). The format of this file is the same as that of your `SNP_set`, with each feature to be omitted listed on a separate line. If you do not wish to omit any features, an empty file with the name **InvalidSNPs.txt** is all that is needed.
- - `age_train_stats`: 
- 
+ - `age_train_stats`: Path to joblib loadable object containing TRAINING set age statistics. This object is required regardless of whether including AGE as a covariate with VADEr, though object values can be populated dummy values in instances when age inclusion is not required/desired. For more details about this object, its purpose, see the bullet point under `AGE` in [Formatting Phenotypes](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#formatting-phenotypes).
+ - `cached_training_feather_path` and `cached_val_feather_path`: Specifying these keys within the `dataset` component will direct VADEr to create (or utilize) individual-level feather files from a composite-level feather for improved memory efficiency during training (as we recommend - for more details see [here](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#which-should-i-choose---composite-level-vs-individual-level-feathers-important-considerations)). The provided values for these keys should be a directory, to which individual-level training and validation set feather files will be written (from the composite-level feather specified by `complete_dataset_file_path`). **Note that this directory should be empty for each new feature set under investigation**, but can be reused for different trials/experiments within a feature set.
+   - Specifying these paths is strongly recommended, but is optional if RAM is not a limiting factor.
 
 
 
