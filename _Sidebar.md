@@ -6,4 +6,5 @@
      - Adapting the Architecture: Setting VADEr and Training Hyperparameters
      - Expanding the (Data) Galaxy: Supported Data Augmentations
      - There Are Others: Exploring VADEr's (Remaining) Capabilities 
- 
+ - [VADEr Inference: Computing Polygenic Risk Scores with VADEr](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/VADEr_Inference.ipynb)
+ - [Computing DARTH Scores: VADEr Interpretability](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/DARTH_Computation.ipynb)
