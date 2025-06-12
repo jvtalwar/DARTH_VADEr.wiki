@@ -60,19 +60,22 @@ model_params:
   age_inclusion: false #<-- Boolean indicating whether to include AGE as a covariate in VADEr (Default: False)
   aggregation: cls #<-- [CLS] vs. Mean pooling prior to classification head (Default: [CLS])
   attention: MHA-LT #<-- Type of attention in the VADEr Transformer 
-  cls_representation: learnable <-- (Optional) CLS token as a learnable parameter (learnable - Default) or a personalized genomic embedding (global).
-  mlp_scale: 4
-  mlp_method: SwiGLU
-  model_dim: 768
-  model_dropout: 0.2
-  non_linear_patch_projection: true
-  num_attention_heads: 12
-  num_transformer_blocks: 12
-  patch_layer_norm: false
-  patch_projection_dropout: 0.2
-  num_registers: 8
-  prediction_dims:
-    disease: 1
+  cls_representation: learnable #<-- (Optional) CLS token as a learnable parameter (learnable - Default) or a personalized genomic embedding (global).
+  model_dim: 768 #<-- (Integer) Embedding/model dimension for VADEr 
+  mlp_scale: 4 #<-- (Integer) MLP dimension scale of model_dim (i.e., MLP_hidden_dim == model_dim * mlp_scale, not accounting for SwiGLU parameter equivalence correction).
+  mlp_method: SwiGLU #<-- (Optional) MLP/FFN activation function within the VADEr Transformer. Default: SwiGLU.
+  model_dropout: 0.2 #<-- (Float) VADEr Transformer dropout
+  non_linear_patch_projection: true #<-- (Boolean) Whether to employ GELU activation to VADEr genomic patch embeddings.
+  num_attention_heads: 12 #<-- (Integer) Number of Transformer attention heads within each layer/block
+  num_transformer_blocks: 12 #<-- (Integer) Number of Transformer layers/blocks within VADEr.
+  patch_layer_norm: false #<-- (Optional; Boolean): Whether to employ layer-norm prior to genomic patch embedding/projection. 
+  patch_projection_dropout: 0.2 #<-- (Float) Dropout for patch projections/genomic patch embeddings.
+  num_registers: 8 #<-- (Integer) Number of register tokens to include in VADEr
+  contrastive_projection_net_dim: 128 #<-- (Integer) Projection network dimension. Only needed if employing SupCon loss.
+  load_pretrained: #<-- SupCon loss pretrained model path. Only needed for training linear classifier on top of frozen SupCon trained model. 
+  prediction_dims:  
+    disease: 1 #<-- VADEr final (disease) prediction dimension. This should remain unchanged (i.e., left as 1). 
+    ancestry: #<-- (Optional; Integer) Number of ancestries for which exist in dataset distribution. Used only if want to employ multi-task learning.
 ```
 
 ## `optimizer_params`:
