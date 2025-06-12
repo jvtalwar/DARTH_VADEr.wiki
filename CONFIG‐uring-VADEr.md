@@ -75,7 +75,7 @@ model_params:
   load_pretrained: #<-- SupCon loss pretrained model path. Only needed for training linear classifier on top of frozen SupCon trained model. 
   prediction_dims:  
     disease: 1 #<-- VADEr final (disease) prediction dimension. This should remain unchanged (i.e., left as 1). 
-    ancestry: #<-- (Optional; Integer) Number of ancestries for which exist in dataset distribution. Used only if want to employ multi-task learning.
+    ancestry: #<-- (Optional; Integer) Number of ancestries for which exist in dataset distribution. This key-value pair should only be used if want to employ multi-task learning.
 ```
 
 ## `optimizer_params`:
