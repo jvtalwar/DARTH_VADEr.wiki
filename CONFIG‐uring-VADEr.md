@@ -1,4 +1,4 @@
-## The VADEr Config: An Overview
+## The VADEr Config: 
 
 Rather than hard-coding architectural details and training procedures, we instead expose them through a human-readable [YAML](https://www.cloudbees.com/blog/yaml-tutorial-everything-you-need-get-started) config that effectively functions as an abstraction layer and acts as your personal API for model development and experimentation.
 
