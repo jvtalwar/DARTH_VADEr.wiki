@@ -170,3 +170,10 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
    - Setting `gradient_accumulation` to 0 or 1 equates to the omission of specifying this parameter (i.e., effectively disables gradient accumulation). 
  - `lr`: Float > 0. This parameter specifies the learning rate for model parameter updates during training.
  - `scheduler`: String in `{cosine_with_warmup, linear_with_warmup, cosine_with_hard_restarts_and_warmup, None}`. This parameter allows one to define a learning rate scheduler (which we highly recommend). Details of the available schedulers [cosine_with_warmup](https://huggingface.co/docs/transformers/en/main_classes/optimizer_schedules#transformers.get_cosine_schedule_with_warmup), [linear_with_warmup](https://huggingface.co/docs/transformers/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup), [cosine_with_hard_restarts_and_warmup](https://huggingface.co/docs/transformers/en/main_classes/optimizer_schedules#transformers.get_cosine_with_hard_restarts_schedule_with_warmup) can be found at the provided hyperlinks. Setting `scheduler: None` opts out of using a learning rate schedule, which may lead to suboptimal training dynamics.
+ - `scheduler_warmup_steps`: Integer >= 1. For all learning rate schedulers (excepting None), this parameter defines the number of training STEPS over which the learning rate is warmed up linearly between 0 and the defined `lr`. 
+ - `num_restarts`: Integer >= 1. If `scheduler` is set to `cosine_with_hard_restarts_and_warmup`, then this parameter defines the number of hard restarts to use in the scheduler. For all other `scheduler` options, this key-value pair can be omitted (or if it is included, it will have no effect on VADEr training or inference). 
+ - `loss`: String in `{st_cross_entropy, mt_cross_entropy, sup_con}`. This parameter defines the loss used for VADEr training. Details of each loss option are as follows:
+   - `st_cross_entropy`: 
+   - `mt_cross_entropy`: 
+   - `sup_con`: 
+
