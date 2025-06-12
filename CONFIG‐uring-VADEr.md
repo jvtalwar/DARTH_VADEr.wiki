@@ -134,6 +134,30 @@ optimizer_params:
 which setts the optimization algorithm to AdamW and sets the optimizer Betas to (0.9, 0.99) and the weight decay to 0.1. Note the specific usage of `betas` and `weight_decay`, as each matches PyTorch's [AdamW](https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html) parameters.
 
 ## `train_and_checkpoint`: 
-
-
+ 
+```yaml 
+train_and_checkpoint:
+  batch_size: 4 
+  checkpoint_freq_method: Epochs
+  checkpoint_frequency: 10
+  checkpoint_metric: Val_AUC
+  gradient_accumulation: 256
+  gradient_clipping: 10
+  k_checkpoint: 10
+  loss: st_cross_entropy
+  lr: 8.0e-05
+  masking: null
+  mixup_method: mixup
+  mixup_alpha: 1
+  label_smoothing: 0.1
+  model_checkpoint_path: 
+  num_training_steps: 115
+  num_workers: 8
+  scheduler: cosine_with_warmup
+  scheduler_warmup_steps: 95
+  num_restarts: 1
+  shift_patches: false
+  enable_patch_dropout: false
+  training_summary_path: 
+```
 
