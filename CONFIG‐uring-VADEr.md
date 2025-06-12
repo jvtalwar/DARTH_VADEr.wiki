@@ -212,12 +212,12 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
  - `mixup_alpha`: Float > 0. This optional parameter sets the `mixup_method` $\alpha$ hyperparameter (which parameterizes the underlying beta distribution from which the combination ration $\lambda$ is sampled). This key-value pair is only required if a `mixup_method` is specified, otherwise it is ignored.  
    - Suggested value: `mixup_alpha: 1`
    - Conceptual Category: `Data Augmentation`
- - `masking`:
+ - `masking`: String in `{chrom, null}`.
    - Conceptual Category: `Regularization`
  - `shift_patches`: 
    - Conceptual Categories: `Other`; `Dataloading`
- - `model_checkpoint_path`: 
+ - `model_checkpoint_path`: String defining the path to an existing DIRECTORY to which the best performing `k_checkpoint` VADEr models will be saved during training.
    - Conceptual Category: `Checkpointing`
- - `training_summary_path:`
+ - `training_summary_path:` String defining a complete FILE path (including the desired file extension) to which VADEr training metrics will be written and updated after every defined `checkpoint_frequency` for your defined `checkpoint_freq_method`. Ensure the parent directory of the defined `training_summary_path` exists. VADEr's training summary file is formatted as a TSV file an example of which can be found [here]().
    - Conceptual Category: `Checkpointing`
  
