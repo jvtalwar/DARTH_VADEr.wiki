@@ -89,7 +89,7 @@ More detailed `model_params` subfield descriptions are provided below:
  - `aggregation`: String in `{cls, mean}`. This corresponds to the pooling subsequent to the output of the VADEr Transformer and prior to the classification layer/head. **Default**: `cls` 
  - `attention`: String in `{MHA, MHA-LT, LSA, DA}`. This parameter corresponds to the type of attention for which one would like to employ within the VADEr Transformer. Specifically:
    - `MHA`: **M**ulti-**H**eaded **A**ttention
-   - `MHA-LT`: **M**ulti-**H**eaded **A**ttention with **L**earnable **T**emperature. This is the attention employed in our paper. 
+   - `MHA-LT`: **M**ulti-**H**eaded **A**ttention with **L**earnable **T**emperature (This is the attention employed in our paper). 
    - `LSA`: [**L**ocality **S**elf-**A**ttention](https://ieeexplore.ieee.org/document/9957006)
    - `DA`: [**D**ifferential **A**ttention](https://arxiv.org/pdf/2410.05258)
      - NOTE: Selecting Differential Attention as VADEr's attention mechanism yields an incompatibility with the DARTH score interpretability framework, as this attention type is the difference between two separate attention maps in each head (i.e., there is no longer a singular attention map per head, nor is the output constrained to sum to 1 for each token). 
