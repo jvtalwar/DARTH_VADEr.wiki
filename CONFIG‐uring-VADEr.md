@@ -114,7 +114,14 @@ More detailed `model_params` subfield descriptions are provided below:
    - Conceptual Categories: `Training and Architecture`; `Regularization`
 
 ## `optimizer_params`:
-
+```yaml 
+optimizer_params:
+    betas:
+  - 0.9
+  - 0.99
+  optimizer: AdamW
+  weight_decay: 0.1
+```
 
 ## `train_and_checkpoint`: 
 
