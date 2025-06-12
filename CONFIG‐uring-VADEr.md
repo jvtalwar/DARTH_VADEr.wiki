@@ -84,11 +84,11 @@ More detailed `model_params` subfield descriptions are provided below:
  - `age_inclusion`: Boolean in `{true, false}`. This parameter specifies whether to [include age](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#formatting-phenotypes) as a covariate within VADEr. If set to `true`, VADEr will learn an AGE token embedding from provided AGE information that is pre-pended to genomic patch embeddings and passed to the VADEr Transformer. **Default**: `false`
  - `aggregation`: String in `{cls, mean}`. This corresponds to the pooling subsequent to the output of the VADEr Transformer and prior to the classification layer/head. **Default**: `cls` 
  - `attention`: String in `{MHA, MHA-LT, LSA, DA}`. This parameter corresponds to the type of attention for which one would like to employ within the VADEr Transformer. Specifically:
-  - `MHA`: **M**ulti-**H**eaded **A**ttention
-  - `MHA-LT`: **M**ulti-**H**eaded **A**ttention with **L**earnable **T**emperature. This is the attention employed in our paper. 
-  - `LSA`: [**L**ocality Self-Attention](https://ieeexplore.ieee.org/document/9957006)
-  - `DA`: [**D**ifferential **A**ttention](https://arxiv.org/pdf/2410.05258).
-   - NOTE: Selecting Differential Attention as VADEr's attention mechanism yields an incompatibility with the DARTH score interpretability framework, as this attention type is the difference between two separate attention maps in each head (i.e., there is no longer a singular attention map per head, nor is the output constrained to sum to 1 for each token). 
+   - `MHA`: **M**ulti-**H**eaded **A**ttention
+   - `MHA-LT`: **M**ulti-**H**eaded **A**ttention with **L**earnable **T**emperature. This is the attention employed in our paper. 
+   - `LSA`: [**L**ocality Self-Attention](https://ieeexplore.ieee.org/document/9957006)
+   - `DA`: [**D**ifferential **A**ttention](https://arxiv.org/pdf/2410.05258).
+     - NOTE: Selecting Differential Attention as VADEr's attention mechanism yields an incompatibility with the DARTH score interpretability framework, as this attention type is the difference between two separate attention maps in each head (i.e., there is no longer a singular attention map per head, nor is the output constrained to sum to 1 for each token). 
  - `cls_representation`: String in `{learnable, global}`. This is an optional parameter for the [CLS] token representation. `learnable` initializes the [CLS] token as a learnable parameter. `global` trains a personalized global feature embedding, projecting all features down to `model_dim`. This affords the advantage of a personalized CLS token, but practically underperforms `learnable` [CLS] tokens (in terms of overfitting to the training distribution). **Default**: `learnable`
 ## `optimizer_params`:
 
