@@ -205,15 +205,16 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
    - Random keep rate Patch Dropout functions by sampling a random number `rand`, which directly influences a batch's keep rate. Specifically, if `rand` < 0.5, all genomic patches are kept. If `rand` >= 0.5, then (1 - `rand`) genomic patches are kept during training, effectively randomizing the keep rate between 0.5 and 1. Enacting Patch Dropout during VADEr training yields improved training efficiency and acts as a form of regularization. 
      - In our experiments, we observed that applying random keep rate Patch Dropout during VADEr training resulted in performance comparable to runs without it. 
    - Conceptual Categories: `Regularization`; `Training and Architecture`
- - `mixup_method`: 
+ - `mixup_method`: String in `{mixup, mix_and_match}`. Specifying this optional parameter implements data augmentation via VADEr's equivalence of [Mixup](https://arxiv.org/pdf/1710.09412) (`mixup`) or [CutMix](https://arxiv.org/pdf/1905.04899) (`mix_and_match`). Specifying a `mixup_method` also requires specifying a `mixup_alpha` which dictates the $\alpha$ for parameterizing the beta distribution from which the combination ratio $\lambda$ is sampled.   
    - Conceptual Category: `Data Augmentation`
- - `mixup_alpha`: 
+ - `mixup_alpha`: Float > 0. 
+   - Suggested value: `mixup_alpha: 1`
    - Conceptual Category: `Data Augmentation`
  - `masking`:
    - Conceptual Category: `Regularization`
  - `shift_patches`: 
    - Conceptual Categories: `Other`; `Dataloading`
- - `model_checkpoint_path`:
+ - `model_checkpoint_path`: 
    - Conceptual Category: `Checkpointing`
  - `training_summary_path:`
    - Conceptual Category: `Checkpointing`
