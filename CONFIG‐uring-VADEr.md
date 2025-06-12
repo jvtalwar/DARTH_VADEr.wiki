@@ -57,10 +57,10 @@ Descriptions of the `dataset` subfields are provided below:
 
 ```yaml 
 model_params:
-  age_inclusion: false
-  aggregation: cls
-  attention: MHA-LT
-  cls_representation: learnable
+  age_inclusion: false #<-- Boolean indicating whether to include AGE as a covariate in VADEr (Default: False)
+  aggregation: cls #<-- [CLS] vs. Mean pooling prior to classification head (Default: [CLS])
+  attention: MHA-LT #<-- Type of attention in the VADEr Transformer 
+  cls_representation: learnable <-- (Optional) CLS token as a learnable parameter (learnable - Default) or a personalized genomic embedding (global).
   mlp_scale: 4
   mlp_method: SwiGLU
   model_dim: 768
