@@ -198,7 +198,7 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
    - Conceptual Categories: `Training and Architecture`; `Checkpointing`
  - `num_workers`: Integer >= 0. This parameter defines the number of subprocesses to use for training and validation set dataloading. Note this parameter specifies per GPU, so we recommend bounding num_workers to: $\lfloor(Total Number CPUs)/(WORLD SIZE * 2)\rfloor$
    - Conceptual Category: `Dataloading`
- - `label_smoothing`:
+ - `label_smoothing`: Float that is bounded as follows: 0 < x < 1. Providing this optional `train_and_checkpoint` parameter enables [label smoothing](https://arxiv.org/pdf/1906.02629) on the binary phenotype label, with the provided `label_smoothing` value equating to the defined 
    - Conceptual Category: `Regularization`
  - `enable_patch_dropout`: 
    - Conceptual Categories: `Regularization`; `Training and Architecture`
