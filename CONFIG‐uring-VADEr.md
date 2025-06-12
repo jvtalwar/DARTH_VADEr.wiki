@@ -166,14 +166,19 @@ train_and_checkpoint:
 Detailed descriptions of each `train_and_checkpoint` subfield are provided below:
 
  - `batch_size`: Integer >= 1. This parameter specifies the local batch size. So for example above, `batch_size: 4` specifies that the batch size on EACH GPU employed in training == 4. So if training were conducted across 2 GPUs (without `gradient_accumultation`), then the total VADEr batch size would be 8 (`batch_size * WORLD_SIZE`). We recommend setting this value to the largest number of samples that can fit in GPU memory during training.
+   - Conceptual Categories: `Training and Architecture`; `Dataloading`
  - `gradient_accumulation`: Integer >= 0. Optional parameter specifying the number of training steps after which VADEr model weights/parameters are updated. When combined with `batch_size` and your GPU WORLD_SIZE, this can be used to increase your effective training batch size. So for example, here with `batch_size = 4`, `gradient_accumulation = 256` and  `WORLD_SIZE = 2`, this would yield an effective batch size of 2048. 
    - Setting `gradient_accumulation` to 0 or 1 equates to the omission of specifying this parameter (i.e., effectively disables gradient accumulation). 
+   - Conceptual Category: `Training and Architecture`
  - `lr`: Float > 0. This parameter specifies the learning rate for model parameter updates during training.
+   - Conceptual Category: `Training and Architecture`
  - `scheduler`: String in `{cosine_with_warmup, linear_with_warmup, cosine_with_hard_restarts_and_warmup, None}`. This parameter allows one to define a learning rate scheduler (which we highly recommend). Details of the available schedulers [cosine_with_warmup](https://huggingface.co/docs/transformers/en/main_classes/optimizer_schedules#transformers.get_cosine_schedule_with_warmup), [linear_with_warmup](https://huggingface.co/docs/transformers/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup), [cosine_with_hard_restarts_and_warmup](https://huggingface.co/docs/transformers/en/main_classes/optimizer_schedules#transformers.get_cosine_with_hard_restarts_schedule_with_warmup) can be found at the provided hyperlinks. Setting `scheduler: None` opts out of using a learning rate schedule, which may lead to suboptimal training dynamics.
+   - Conceptual Category: `Training and Architecture`
  - `scheduler_warmup_steps`: Integer >= 1. For all learning rate schedulers (excepting None), this parameter defines the number of training STEPS over which the learning rate is warmed up linearly between 0 and the defined `lr`. 
  - `num_restarts`: Integer >= 1. If `scheduler` is set to `cosine_with_hard_restarts_and_warmup`, then this parameter defines the number of hard restarts to use in the scheduler. For all other `scheduler` options, this key-value pair can be omitted (or if it is included, it will have no effect on VADEr training or inference). 
- - `loss`: String in `{st_cross_entropy, mt_cross_entropy, sup_con}`. This parameter defines the loss used for VADEr training. Details of each loss option are as follows:
-   - `st_cross_entropy`: 
-   - `mt_cross_entropy`: 
+   - Conceptual Category: `Training and Architecture`
+ - `loss`: String in `{st_cross_entropy, mt_cross_entropy, sup_con}`. This parameter defines the loss used for VADEr training. Details of each loss option are detailed below. 
+   - `st_cross_entropy`: This option specifies single-task cross-entropy, and corresponds to training VADEr for binary phenotype classification only (employing binary cross-entropy). 
+   - `mt_cross_entropy`: This option specifies multi-task cross-entropy, and corresponds to training VADEr with (hard parameter sharing) [multitask learning](https://www.ruder.io/multi-task/). Specifically, VADEr is trained to jointly predict an individuals binary phenotype (binary cross-entropy) and ancestry (categorical cross-entropy). This multitask training procedure affords a number of theoretical advantages (including in regularization), but empirically we observed comparable performance with `st_cross_entropy`. Loss weighting is currently equal across phenotype and ancestry categories.
    - `sup_con`: 
 
