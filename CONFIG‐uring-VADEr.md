@@ -16,6 +16,9 @@ Below we provide a description of each primary component's encapsulation and sub
  - `Data Augmentation`
  - `Other`
 
+<p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
+
+
 ## `dataset`:
 
 The `dataset` component of the VADEr config is where dataset file path specifications are defined and further feature filtering (if desired) are enabled. All subfields within the `dataset` component fall under the conceptual category of `Dataloading`. An example of the `dataset` component within the VADEr config is as follows:
@@ -116,5 +119,4 @@ More detailed `model_params` subfield descriptions are provided below:
 ## `train_and_checkpoint`: 
 
 
-<p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
 
