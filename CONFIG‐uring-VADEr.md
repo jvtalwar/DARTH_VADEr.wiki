@@ -1,7 +1,5 @@
 ## The VADEr Config: An Overview
 
-<p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
-
 Rather than hard-coding architectural details and training procedures, we instead expose them through a human-readable [YAML](https://www.cloudbees.com/blog/yaml-tutorial-everything-you-need-get-started) config that effectively functions as an abstraction layer and acts as your personal API for model development and experimentation.
 
 There are four primary components to every VADEr config and within each, you'll find subfields for required file paths and adjustable parameters, giving you full control over model setup and training behavior. These four primary components are:
@@ -17,6 +15,8 @@ Below we provide a description of each primary component's encapsulation and sub
  - `Regularization`
  - `Data Augmentation`
  - `Other`
+
+<p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/VADEr_Robots_In_Disguise.png" width = 300></p>
 
 ## `dataset`:
 
@@ -111,6 +111,7 @@ More detailed `model_params` subfield descriptions are provided below:
    - Conceptual Categories: `Training and Architecture`; `Other`
  - `prediction_dims: disease`: Integer == 1. This corresponds to the VADEr prediction/PRS dimension and should remain as 1.
  - `prediction_dims: ancestry`: Integer >= 1. This is an optional parameter that should only be specified when one wants to employ (hard parameter sharing) [multitask learning](https://www.ruder.io/multi-task/) with VADEr, training VADEr to not only predict the phenotype of interest, but also the ancestry of the specified individual. If desired and selected, the number for `prediction_dims: ancestry` should match the total number of observed ancestries across all datasets of interest. For more details return to [Formatting Phenotypes: Ancestry](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting#formatting-phenotypes).
+   - Conceptual Categories: `Training and Architecture`; `Regularization`
 
 ## `optimizer_params`:
 
