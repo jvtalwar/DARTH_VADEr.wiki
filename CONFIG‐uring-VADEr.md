@@ -188,5 +188,9 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
  - `k_checkpoint`: Integer >= 1. This VADEr config parameter specifies the number (k) of trained VADEr models that will be checkpointed/saved during VADEr training. For a specified `k`, the VADEr training procedure will auto-magically checkpoint the top performing trained VADEr models according to the user-specified `checkpoint_metric`.
    - Conceptual Category: `Checkpointing`
  - `checkpoint_metric`: String in `{Val_Disease_Accuracy, Val_Ancestry_Accuracy, Val_AUC, Val_Loss, Train_Disease_Accuracy,
- Train_Ancestry_Accuracy, Train_AUC, Train_Loss}`.
+ Train_Ancestry_Accuracy, Train_AUC, Train_Loss}`. This parameter specifies the metric by which the top `k_checkpoint` models will be stored. SupCon stage 1 VADEr models can only employ `{Val_Loss, Train_Loss}`. Only models employing `loss: mt_cross_entropy` can employ `Val_Ancestry_Accuracy` and `Train_Disease_Accuracy` as the specified `checkpoint_metric` (if desired).
+   - Conceptual Category: `Checkpointing`
+ - `checkpoint_freq_method`: String in `{Epochs, Steps}`. This parameter defines how training is abstracted by the user. `Epochs` (recommended) specifies the number of complete passes through the training dataset, while `Steps` equates to the number of optimizer and scheduler steps (which are defined by your effective batch size) taken during training. This parameter interacts with the `checkpoint_frequency` and `num_training_steps` parameters defined subsequently. 
+   - Conceptual Categories: `Training and Architecture`; `Checkpointing`
+ - 
 
