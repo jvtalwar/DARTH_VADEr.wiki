@@ -125,7 +125,7 @@ To customize optimizer hyperparameters, one can specify the defined PyTorch opti
 
 ```yaml 
 optimizer_params:
-   betas:
+  betas:
   - 0.9
   - 0.99
   optimizer: AdamW
