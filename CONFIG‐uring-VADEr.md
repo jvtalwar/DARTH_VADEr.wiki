@@ -114,14 +114,24 @@ More detailed `model_params` subfield descriptions are provided below:
    - Conceptual Categories: `Training and Architecture`; `Regularization`
 
 ## `optimizer_params`:
+
+`optimizer_params` allows you to define the optimizer and specify specific optimizer hyperparameters (e.g., betas, epsilon) for VADEr training. All subfields within the `optimizer_params` component fall under the conceptual category of `Training and Architecture`.
+
+Specifically, there is only one required key for optimizer params: `optimizer`:
+
+ - `optimizer`: String in `{[AdamW](https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html), [Adam](https://docs.pytorch.org/docs/stable/generated/torch.optim.Adam.html), [RMSprop](https://docs.pytorch.org/docs/stable/generated/torch.optim.RMSprop.html), [SGD](https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD.html)}`. The `optimizer` key allows the user to specify one of four optimization algorithms for training. If `optimizer` is provided in isolation (i.e., as the sole key under `optimizer_params`), all associated optimizer hyperparameters, excepting learning rate, will default to their PyTorch initializations. 
+
+To customize optimizer hyperparameters, one can specify the defined PyTorch optimizer hyperparameters (for which each is linked above) as key words and set their values accordingly (in the appropriate YAML format). For example, in our paper reported VADEr model we employ the following `optimizer_params`:
+
 ```yaml 
 optimizer_params:
-    betas:
+   betas:
   - 0.9
   - 0.99
   optimizer: AdamW
   weight_decay: 0.1
 ```
+which setts the optimization algorithm to AdamW and sets the optimizer Betas to (0.9, 0.99) and the weight decay to 0.1. Note the specific usage of `betas` and `weight_decay`, as each matches PyTorch's [AdamW](https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html) parameters.
 
 ## `train_and_checkpoint`: 
 
