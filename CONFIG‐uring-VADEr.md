@@ -87,7 +87,7 @@ More detailed `model_params` subfield descriptions are provided below:
  - `attention`: String in `{MHA, MHA-LT, LSA, DA}`. This parameter corresponds to the type of attention for which one would like to employ within the VADEr Transformer. Specifically:
    - `MHA`: **M**ulti-**H**eaded **A**ttention
    - `MHA-LT`: **M**ulti-**H**eaded **A**ttention with **L**earnable **T**emperature. This is the attention employed in our paper. 
-   - `LSA`: [**L**ocality Self-Attention](https://ieeexplore.ieee.org/document/9957006)
+   - `LSA`: [**L**ocality **S**elf-**A**ttention](https://ieeexplore.ieee.org/document/9957006)
    - `DA`: [**D**ifferential **A**ttention](https://arxiv.org/pdf/2410.05258)
      - NOTE: Selecting Differential Attention as VADEr's attention mechanism yields an incompatibility with the DARTH score interpretability framework, as this attention type is the difference between two separate attention maps in each head (i.e., there is no longer a singular attention map per head, nor is the output constrained to sum to 1 for each token). 
  - `cls_representation`: String in `{learnable, global}`. This is an optional parameter for the [CLS] token representation. `learnable` initializes the [CLS] token as a learnable parameter. `global` trains a personalized global feature embedding, projecting all features down to `model_dim`. This affords the advantage of a personalized CLS token, but practically underperforms `learnable` [CLS] tokens (in terms of overfitting to the training distribution). **Default**: `learnable`
@@ -100,7 +100,13 @@ More detailed `model_params` subfield descriptions are provided below:
  - `num_attention_heads`: Integer >=1. This parameter corresponds to the number of attention heads within each Transformer layer/block.  
  - `num_transformer_blocks`: Integer >= 1. This parameter specifies the number of Transformer layers/blocks within VADEr. 
  - `patch_layer_norm`: Boolean in `{true, false}`. Specifies whether to employ layer normalization prior to genomic patch embedding (as might be done if employing [Shifted Patch Tokenization](https://ieeexplore.ieee.org/document/9957006) with VADEr). **Default**: `false`.
- - 
+ - `patch_projection_dropout`: Float that is bounded as follows: 0 < x < 1. This corresponds to the amount of dropout for patch projections/genomic patch embeddings.
+    - Conceptual Categories: `Training and Architecture`; `Regularization`
+ - `num_registers`: Integer >= 0. This parameter corresponds to number of [register tokens](https://arxiv.org/pdf/2309.16588) to include within VADEr. 
+ - `contrastive_projection_net_dim`: Integer >=1. This parameter is only needed if the specified loss function in `train_and_checkpoint` is set to `sup_con` (corresponding to [Supervised Contrastive Loss](https://arxiv.org/pdf/2004.11362) - or SupCon ). This parameter specifies the dimension of the projection network during SupCon training. If `loss` is set to either `st_cross_entropy` or `mt_cross_entropy`, `contrastive_projection_net_dim` can be omitted from you config.
+ - `load_pretrained`: String corresponding to the path of a SupCon trained VADEr model. This parameter is only needed if the specified loss function in `train_and_checkpoint` is set to `sup_con` and if one has already trained a VADEr model with `sup_con`. When passed in VADEr will load and freeze the defined trained VADEr model parameters discard the projection network, and train a linear classifier on top of the VADEr backbone. If `loss` is set to either `st_cross_entropy` or `mt_cross_entropy`, or no VADEr models trained with SupCon loss have been saved, `load_pretrained` can be omitted from you config.   
+ - `prediction_dims: disease`: Integer == 1. This corresponds to the VADEr prediction/PRS dimension and should remain as 1.
+ - `prediction_dims: ancestry`: Integer >= 1. 
 
 ## `optimizer_params`:
 
