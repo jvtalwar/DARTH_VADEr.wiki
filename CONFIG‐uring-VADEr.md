@@ -198,4 +198,20 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
    - Conceptual Categories: `Training and Architecture`; `Checkpointing`
  - `num_workers`: Integer >= 0. This parameter defines the number of subprocesses to use for training and validation set dataloading. Note this parameter specifies per GPU, so we recommend bounding num_workers to: $\lfloor(Total Number CPUs)/(WORLD SIZE * 2)\rfloor$
    - Conceptual Category: `Dataloading`
+ - `label_smoothing`:
+   - Conceptual Category: `Regularization`
+ - `enable_patch_dropout`: 
+   - Conceptual Categories: `Regularization`; `Training and Architecture`
+ - `mixup_method`: 
+   - Conceptual Category: `Data Augmentation`
+ - `mixup_alpha`: 
+   - Conceptual Category: `Data Augmentation`
+ - `masking`:
+   - Conceptual Category: `Regularization`
+ - `shift_patches`: 
+   - Conceptual Categories: `Other`; `Dataloading`
+ - `model_checkpoint_path`:
+   - Conceptual Category: `Checkpointing`
+ - `training_summary_path:`
+   - Conceptual Category: `Checkpointing`
  
