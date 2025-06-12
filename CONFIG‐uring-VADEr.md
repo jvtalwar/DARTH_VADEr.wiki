@@ -199,9 +199,11 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
  - `num_workers`: Integer >= 0. This parameter defines the number of subprocesses to use for training and validation set dataloading. Note this parameter specifies per GPU, so we recommend bounding num_workers to: $\lfloor(Total Number CPUs)/(WORLD SIZE * 2)\rfloor$
    - Conceptual Category: `Dataloading`
  - `label_smoothing`: Float that is bounded as follows: 0 < x < 1. Providing this optional `train_and_checkpoint` parameter enables [label smoothing](https://arxiv.org/pdf/1906.02629) on the binary phenotype label, with the provided `label_smoothing` value equating to the label smoothing parameter $\alpha$. 
-   - Example: Providing `label_smoothing: 0.1` will initialize label smoothing with $alpha = 0.1$ and result in smoothing binary phenotype labels from {0, 1} to {0.05, 0.95}.
+   - Example: Providing `label_smoothing: 0.1` will initialize label smoothing with $\alpha = 0.1$ and result in smoothing binary phenotype labels from {0, 1} to {0.05, 0.95}.
    - Conceptual Category: `Regularization`
- - `enable_patch_dropout`: Boolean in `{true, false}`. 
+ - `enable_patch_dropout`: Boolean in `{true, false}`. Specifying `true` for this optional parameter will implement random keep rate [Patch Dropout](https://arxiv.org/pdf/2208.07220) on genomic patches during VADEr training. Omitting or specifying `false` for this parameter will prevent enabling Patch Dropout during VADEr training. **Default**: `false`. 
+   - Random keep rate Patch Dropout functions by sampling a random number `rand`, which directly influences a batch's keep rate. Specifically, if `rand` < 0.5, all genomic patches are kept. If `rand` >= 0.5, then (1 - `rand`) genomic patches are kept during training, effectively randomizing the keep rate between 0.5 and 1. Enacting Patch Dropout during VADEr training yields improved training efficiency and acts as a form of regularization. 
+     -In our experiments, we observed that applying random keep rate Patch Dropout during VADEr training resulted in performance comparable to runs without it. 
    - Conceptual Categories: `Regularization`; `Training and Architecture`
  - `mixup_method`: 
    - Conceptual Category: `Data Augmentation`
