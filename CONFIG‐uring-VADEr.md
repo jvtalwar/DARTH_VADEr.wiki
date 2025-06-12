@@ -192,5 +192,7 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
    - Conceptual Category: `Checkpointing`
  - `checkpoint_freq_method`: String in `{Epochs, Steps}`. This parameter defines how training is abstracted by the user. `Epochs` (recommended) specifies the number of complete passes through the training dataset, while `Steps` equates to the number of optimizer and scheduler steps (which are defined by your effective batch size) taken during training. This parameter interacts with the `checkpoint_frequency` and `num_training_steps` parameters defined subsequently. 
    - Conceptual Categories: `Training and Architecture`; `Checkpointing`
- - 
-
+ - `checkpoint_frequency`:
+   - Conceptual Categories: `Training and Architecture`; `Checkpointing`
+ - `num_training_steps`:
+   - Conceptual Categories: `Training and Architecture`; `Checkpointing`
