@@ -146,7 +146,7 @@ train_and_checkpoint:
   scheduler_warmup_steps: 95 #<-- (Integer) The number of training STEPS over which the learning rate is warmed up to the defined lr (when applicable).
   num_restarts: 1 #<-- (Integer) The number of (hard) learning rate scheduler restarts to use for scheduler: cosine_with_hard_restarts_and_warmup
   loss: st_cross_entropy #<-- (String) Define the loss function for training. 
-  gradient_clipping: 10 #<-- (Optional; Integer) Specify the gradient norm threshold at which gradients are clipped. 
+  gradient_clipping: 10 #<-- (Optional; Float) Specify the gradient norm threshold at which gradients are clipped. 
   k_checkpoint: 10 #<-- (Integer) The number of best (as defined by checkpoint_metric) VADEr models to save.
   checkpoint_metric: Val_AUC #<-- (String) The metric by which the best k_checkpoint VADEr models are evaluated and saved.
   checkpoint_freq_method: Epochs #<-- (String) Whether training should be abstracted according to epochs (recommended) or steps. 
@@ -182,5 +182,7 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
    - `mt_cross_entropy`: This option specifies multi-task cross-entropy, and corresponds to training VADEr with (hard parameter sharing) [multitask learning](https://www.ruder.io/multi-task/). Specifically, VADEr is trained to jointly predict an individuals binary phenotype (binary cross-entropy) and ancestry (categorical cross-entropy). This multitask training procedure affords a number of theoretical advantages (including in regularization), but empirically we observed comparable performance with `st_cross_entropy`. Loss weighting is currently equal across phenotype and ancestry categories.
    - `sup_con`: This option specifies the usage of [supervised contrastive](https://arxiv.org/pdf/2004.11362) (Sup Con) loss, which is a fully-supervised batch contrastive approach. Training a SupCon VADEr model requires 2 stages of training: 1) SupCon training 2) Linear classifier training. For both stages of training `loss` should be set to `sup_con`. Stage 1 training requires the specification of `contrastive_projection_net_dim` (in `model_params`) which defines the dimension of the projection network for representation learning. Stage 2 training requires also requires the path to a Stage 1 `sup_con` trained VADEr model. In stage 2 SupCon training, all VADEr parameters are frozen and a linear classifier is trained on top of VADEr (and the projection network is discarded). For full details of the SupCon method, including optimizer selection for optimal performance (in the vision domain), we refer you to [original paper](https://arxiv.org/pdf/2004.11362). 
    - Conceptual Categories: `Training and Architecture`; `Regularization`; `Other`
+ - `gradient_clipping`: Float > 0. This optional parameter specifies the max gradient (L2-)norm above which gradients will be rescaled, which ensures the gradient vector has a norm <= the defined `gradient_clipping` value. For more details on gradient clipping we recommend the following [article](https://neptune.ai/blog/understanding-gradient-clipping-and-how-it-can-fix-exploding-gradients-problem).
+   - Conceptual Category: `Training and Architecture`
 
 
