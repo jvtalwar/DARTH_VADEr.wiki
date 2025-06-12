@@ -134,7 +134,9 @@ optimizer_params:
 which setts the optimization algorithm to AdamW and sets the optimizer Betas to (0.9, 0.99) and the weight decay to 0.1. Note the specific usage of `betas` and `weight_decay`, as each matches PyTorch's [AdamW](https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html) parameters.
 
 ## `train_and_checkpoint`: 
- 
+
+The `train_and_checkpoint` component of the VADEr config is where you can set all remaining VADEr training hyperparameters (e.g., learning rate, batch size, loss) and define metrics, methods, and locations for model checkpointing. `train_and_checkpoint` subfields span the full range of conceptual categories, with some falling into multiple categories. The conceptual category (or categories) associated with each subfield are indicated below. A comprehensive example of the `train_and_checkpoint` component (encompassing all available/providable parameters) within the VADEr config is as follows:
+
 ```yaml 
 train_and_checkpoint:
   batch_size: 4 
