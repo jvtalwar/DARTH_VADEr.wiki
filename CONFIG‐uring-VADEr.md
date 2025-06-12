@@ -158,8 +158,14 @@ train_and_checkpoint:
   mixup_method: mixup #<-- (Optional; String) Define data augmentation (if desired). Valid options: {mixup, mix_and_match}.
   mixup_alpha: 1 #<-- (Optional; Float) Define the alpha for the mixup_method Beta distribution. Must > 0. 
   masking: null #<-- (Optional; String) Whether to employ chromosomal masking for VADEr attention.
-  shift_patches: false #<--
-  model_checkpoint_path: #<-- (String)
-  training_summary_path: #<-- (String) Define 
+  shift_patches: false #<-- (Boolean) Whether to employ Shifted Patch Tokenization to VADEr patches. 
+  model_checkpoint_path: #<-- (String) Define an existing DIRECTORY to which the optimal k_checkpoint number of VADEr models will be saved. 
+  training_summary_path: #<-- (String) Define a full FILE path (including extension), to which training and validation statistics will be written and updated after every checkpoint_frequency number of epochs/steps.
 ```
+
+Detailed descriptions of each `train_and_checkpoint` subfield are provided below:
+
+ - `batch_size`: Integer >= 1. This parameter specifies the local batch size. So for example above, `batch_size: 4` specifies that the batch size on EACH GPU employed in training == 4. So if training were conducted across 2 GPUs (without `gradient_accumultation`), then the total VADEr batch size would be 8 (`batch_size * WORLD_SIZE`). We recommend setting this value to the largest number of samples that can fit in GPU memory during training.
+- `gradient_accumulation`: Integer >= 0. Optional parameter specifying the number of training steps after which VADEr model weights/parameters are updated. When combined with `batch_size` and your GPU WORLD_SIZE, this can be used to increase your effective training batch size. So for example, here with `batch_size = 4`, `gradient_accumulation = 256` and  `WORLD_SIZE = 2`, this would yield an effective batch size of 2048. 
+  - Setting `gradient_accumulation` to 0 or 1 equates to the omission of specifying this parameter (i.e., effectively disables gradient accumulation). 
 
