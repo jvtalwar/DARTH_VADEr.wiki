@@ -55,6 +55,8 @@ Descriptions of the `dataset` subfields are provided below:
 
 ## `model_params`:
 
+`model_params` allows you to customize VADEr's architectural hyperparameters. While all subfields within `model_params` fall under the conceptual category of `Training and Architecture`, some may also align with `Regularization` or `Other`, reflecting their broader functional role within VADEr. Parameters that fall into multiple conceptual categories are noted accordingly below.
+
 ```yaml 
 model_params:
   age_inclusion: false #<-- Boolean indicating whether to include AGE as a covariate in VADEr (Default: False)
@@ -77,6 +79,7 @@ model_params:
     disease: 1 #<-- VADEr final (disease) prediction dimension. This should remain unchanged (i.e., left as 1). 
     ancestry: #<-- (Optional; Integer) Number of ancestries for which exist in dataset distribution. This key-value pair should only be used if want to employ multi-task learning.
 ```
+
 
 ## `optimizer_params`:
 
