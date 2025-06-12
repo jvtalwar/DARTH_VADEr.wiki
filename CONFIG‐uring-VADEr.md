@@ -218,6 +218,6 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
    - Conceptual Categories: `Other`; `Dataloading`
  - `model_checkpoint_path`: String defining the path to an existing DIRECTORY to which the best performing `k_checkpoint` VADEr models will be saved during training.
    - Conceptual Category: `Checkpointing`
- - `training_summary_path:` String defining a complete FILE path (including the desired file extension) to which VADEr training metrics will be written and updated after every defined `checkpoint_frequency` for your defined `checkpoint_freq_method`. Ensure the parent directory of the defined `training_summary_path` exists. VADEr's training summary file is formatted as a TSV file an example of which can be found [here]().
+ - `training_summary_path:` String defining a complete FILE path (including the desired file extension) to which VADEr training metrics will be written and updated after every defined `checkpoint_frequency` for your defined `checkpoint_freq_method`. Ensure the parent directory of the defined `training_summary_path` exists. VADEr's training summary file is formatted as a TSV file an example of which can be found [here](https://github.com/jvtalwar/DARTH_VADEr/blob/main/Data/Examples/VADEr_Training_Summary_Example.tsv).
    - Conceptual Category: `Checkpointing`
  
