@@ -138,26 +138,26 @@ which setts the optimization algorithm to AdamW and sets the optimizer Betas to 
 ```yaml 
 train_and_checkpoint:
   batch_size: 4 
-  checkpoint_freq_method: Epochs
-  checkpoint_frequency: 10
-  checkpoint_metric: Val_AUC
   gradient_accumulation: 256
-  gradient_clipping: 10
-  k_checkpoint: 10
-  loss: st_cross_entropy
   lr: 8.0e-05
-  masking: null
-  mixup_method: mixup
-  mixup_alpha: 1
-  label_smoothing: 0.1
-  model_checkpoint_path: 
-  num_training_steps: 115
-  num_workers: 8
   scheduler: cosine_with_warmup
   scheduler_warmup_steps: 95
   num_restarts: 1
-  shift_patches: false
+  loss: st_cross_entropy
+  gradient_clipping: 10
+  checkpoint_metric: Val_AUC
+  checkpoint_freq_method: Epochs
+  checkpoint_frequency: 10
+  k_checkpoint: 10
+  num_training_steps: 115
+  num_workers: 8
+  label_smoothing: 0.1
   enable_patch_dropout: false
+  mixup_method: mixup
+  mixup_alpha: 1
+  masking: null
+  shift_patches: false
+  model_checkpoint_path: 
   training_summary_path: 
 ```
 
