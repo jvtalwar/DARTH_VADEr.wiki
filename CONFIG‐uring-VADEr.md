@@ -203,7 +203,7 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
    - Conceptual Category: `Regularization`
  - `enable_patch_dropout`: Boolean in `{true, false}`. Specifying `true` for this optional parameter will implement random keep rate [Patch Dropout](https://arxiv.org/pdf/2208.07220) on genomic patches during VADEr training. Omitting or specifying `false` for this parameter will prevent enabling Patch Dropout during VADEr training. **Default**: `false`. 
    - Random keep rate Patch Dropout functions by sampling a random number `rand`, which directly influences a batch's keep rate. Specifically, if `rand` < 0.5, all genomic patches are kept. If `rand` >= 0.5, then (1 - `rand`) genomic patches are kept during training, effectively randomizing the keep rate between 0.5 and 1. Enacting Patch Dropout during VADEr training yields improved training efficiency and acts as a form of regularization. 
-     -In our experiments, we observed that applying random keep rate Patch Dropout during VADEr training resulted in performance comparable to runs without it. 
+     - In our experiments, we observed that applying random keep rate Patch Dropout during VADEr training resulted in performance comparable to runs without it. 
    - Conceptual Categories: `Regularization`; `Training and Architecture`
  - `mixup_method`: 
    - Conceptual Category: `Data Augmentation`
