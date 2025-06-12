@@ -196,6 +196,6 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
    - Conceptual Categories: `Training and Architecture`; `Checkpointing`
  - `num_training_steps`: Integer >= 1. This parameter equates to the number of training passes as defined by the specified `checkpoint_freq_method`. For example, if `checkpoint_freq_method: Epochs` and `num_training_steps: 100`, then VADEr will be trained for 100 EPOCHS. However if `checkpoint_freq_method: Steps` and `num_training_steps: 100`, then VADEr will only be trained for 100 STEPS.
    - Conceptual Categories: `Training and Architecture`; `Checkpointing`
- - `num_workers`: Integer >= 0. This parameter defines the number of subprocesses to use for training and validation set dataloading. Note this parameter specifies per GPU, so we recommend bounding num_workers to: $(Total_Number_CPUs)/(WORLD_SIZE * 2)$
+ - `num_workers`: Integer >= 0. This parameter defines the number of subprocesses to use for training and validation set dataloading. Note this parameter specifies per GPU, so we recommend bounding num_workers to: $\floor{(Total Number CPUs)/(WORLD SIZE * 2)}$
    - Conceptual Category: `Dataloading`
  
