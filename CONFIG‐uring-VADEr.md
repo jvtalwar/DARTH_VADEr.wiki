@@ -139,27 +139,27 @@ The `train_and_checkpoint` component of the VADEr config is where you can set al
 
 ```yaml 
 train_and_checkpoint:
-  batch_size: 4 
-  gradient_accumulation: 256
-  lr: 8.0e-05
-  scheduler: cosine_with_warmup
-  scheduler_warmup_steps: 95
-  num_restarts: 1
-  loss: st_cross_entropy
-  gradient_clipping: 10
-  checkpoint_metric: Val_AUC
-  checkpoint_freq_method: Epochs
-  checkpoint_frequency: 10
-  k_checkpoint: 10
-  num_training_steps: 115
-  num_workers: 8
-  label_smoothing: 0.1
-  enable_patch_dropout: false
-  mixup_method: mixup
-  mixup_alpha: 1
-  masking: null
-  shift_patches: false
-  model_checkpoint_path: 
-  training_summary_path: 
+  batch_size: 4 #<-- (Integer) Device specific batch size (i.e., the number of elements in a batch on a given GPU). 
+  gradient_accumulation: 256 #<-- (Optional; Integer) The number of training steps to accumulate before weight/parameter update.
+  lr: 8.0e-05 #<-- (Float) Learning rate
+  scheduler: cosine_with_warmup #<-- (String) Define the learning rate scheduler 
+  scheduler_warmup_steps: 95 #<-- (Integer) The number of training STEPS over which the learning rate is warmed up to the defined lr (when applicable).
+  num_restarts: 1 #<-- (Integer) The number of (hard) learning rate scheduler restarts to use for scheduler: cosine_with_hard_restarts_and_warmup
+  loss: st_cross_entropy #<-- (String) Define the loss function for training. 
+  gradient_clipping: 10 #<-- (Optional; Integer) Specify the gradient norm threshold at which gradients are clipped. 
+  k_checkpoint: 10 #<-- (Integer) The number of best (as defined by checkpoint_metric) VADEr models to save.
+  checkpoint_metric: Val_AUC #<-- (String) The metric by which the best k_checkpoint VADEr models are evaluated and saved.
+  checkpoint_freq_method: Epochs #<-- (String) Whether training should be abstracted according to epochs (recommended) or steps. 
+  checkpoint_frequency: 1 #<-- (Integer) After how many training epochs or steps (as defined by checkpoint_freq_method) validation and checkpointing should be conducted.
+  num_training_steps: 115 #<-- (Integer) The total number of epochs or steps (as defined by checkpoint_freq_method) 
+  num_workers: 8 #<-- (Integer) The number of workers for dataloading (i.e., how many subprocesses to user for dataloading). 
+  label_smoothing: 0.1 #<-- (Optional; Float) Label smoothing alpha. If set to 0 or not included no label smoothing is employed in training.
+  enable_patch_dropout: false #<-- (Optional; Boolean) Whether to employ patch dropout (i.e., discard random patches during training).
+  mixup_method: mixup #<-- (Optional; String) Define data augmentation (if desired). Valid options: {mixup, mix_and_match}.
+  mixup_alpha: 1 #<-- (Optional; Float) Define the alpha for the mixup_method Beta distribution. Must > 0. 
+  masking: null #<-- (Optional; String) Whether to employ chromosomal masking for VADEr attention.
+  shift_patches: false #<--
+  model_checkpoint_path: #<-- (String)
+  training_summary_path: #<-- (String) Define 
 ```
 
