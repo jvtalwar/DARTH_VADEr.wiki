@@ -212,9 +212,9 @@ Detailed descriptions of each `train_and_checkpoint` subfield are provided below
  - `mixup_alpha`: Float > 0. This optional parameter sets the `mixup_method` $\alpha$ hyperparameter (which parameterizes the underlying beta distribution from which the combination ration $\lambda$ is sampled). This key-value pair is only required if a `mixup_method` is specified, otherwise it is ignored.  
    - Suggested value: `mixup_alpha: 1`
    - Conceptual Category: `Data Augmentation`
- - `masking`: String in `{chrom, null}`.
+ - `masking`: String in `{chrom, null}`. This optional parameter allows the user to specify a chromosomal mask (with `masking: chrom`) within all VADEr Transformer attention layers. This effectively serves as a regularizer, constraining pairwise dependencies to (cis-) patches falling on the same chromosome. The [CLS] token is unaffected by chromosomal masking, allowing effective diffusion of information to propagate across each Transformer layer (i.e., essentially this allows the [CLS] token to function similar to a master node in GNNs which allow propagation of information to all graph nodes, even amongst disconnected components). Omission of this key-value pair, or providing `masking: null`, does not initialize/define a mask, and thus does not affect your defined `attention`.  
    - Conceptual Category: `Regularization`
- - `shift_patches`: 
+ - `shift_patches`: Boolean in `{true, false}`.
    - Conceptual Categories: `Other`; `Dataloading`
  - `model_checkpoint_path`: String defining the path to an existing DIRECTORY to which the best performing `k_checkpoint` VADEr models will be saved during training.
    - Conceptual Category: `Checkpointing`
