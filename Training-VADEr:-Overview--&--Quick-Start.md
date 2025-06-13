@@ -14,9 +14,19 @@ Of course, even dark magic has prerequisites. **VADEr** employs fault-tolerant d
 
 Assuming all requirements have been satisfied (**including, and especially, [data formatting](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting)**), you are ready to not only begin your training journey, but also explore and unleash the full-power of the dark side, easily customizing VADEr with a wide-range of supported and available configuration parameters including but not limited to: regularization techniques, architectural adaptations, training procedures, and data augmentations. Curious what we’re talking about? Head over to the [CONFIG-uring VADEr](https://github.com/jvtalwar/DARTH_VADEr/wiki/CONFIG%E2%80%90uring-VADEr) page for an overview of the configuration file and how it lets you tweak everything from model architecture to training strategy.
 
+### Training 
+
+After you have finalized your VADEr config, distributed (single-node) training of VADEr can be conducted by using `torchrun`:
+
+```bash
+torchrun --standalone --nproc_per_node=gpu VADEr/src/MakeItTrain.py --config_path PATH_TO_CONFIG 
+```
+ - Multi-node distributed training can be conducted with minimal modifications to the linked [training](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/src/MakeItTrain.py) and [trainer](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/src/YuriTheTrainerWhoTrains.py) scripts.
+ - An example of how to train VADEr in a SLURM-based HPC environment is provided [here](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/scripts/RiseAsMyApprentice.sh).
+
 ## Quick Start: 
 
-Eager to get started training your very own VADEr model (and indifferent to the full range of customizations available...*How rude*)? You can use the following (incomplete) config file and training command to match our reported training procedure:
+Eager to get started training your very own VADEr model (and indifferent to the full range of customizations available...*How rude*)? You can use the following (incomplete) config file paired with the above training command to match our reported training procedure:
 
 ### Config:
 
@@ -84,12 +94,3 @@ training_summary_path: ../../CSV_Output_Files/PC/5e-4/VADEr_bs4096_lr8e-05_sc-co
 ```
 
 - A completed config example can be found [here](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/Configs/VADEr_Best.yaml).
-
-### Training 
-
-After config completion, to conduct (single-node) training of VADEr with your finalized/completed configuration use `torchrun`:
-
-```bash
-torchrun --standalone --nproc_per_node=gpu VADEr/src/MakeItTrain.py --config_path PATH_TO_CONFIG 
-```
-
