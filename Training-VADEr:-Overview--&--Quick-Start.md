@@ -95,3 +95,5 @@ training_summary_path: ../../CSV_Output_Files/PC/5e-4/VADEr_bs4096_lr8e-05_sc-co
 ```
 
 - A completed config example can be found [here](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/Configs/VADEr_Best.yaml).
+
+<p align="center"><img src="https://github.com/jvtalwar/DARTH_VADEr/blob/main/imgs/Space_VADEr.png" width = 300></p>
