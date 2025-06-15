@@ -21,7 +21,8 @@ After you have finalized your VADEr config, distributed (single-node) training o
 ```bash
 torchrun --standalone --nproc_per_node=gpu VADEr/src/MakeItTrain.py --config_path PATH_TO_CONFIG 
 ```
- - Multi-node distributed training can be conducted with minimal modifications to the linked [training](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/src/MakeItTrain.py) and [trainer](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/src/YuriTheTrainerWhoTrains.py) scripts (and the `torchrun` command above). For those unfamiliar with implementing distributed training (with PyTorch DDP), the following [video](https://www.youtube.com/watch?v=KaAJtI1T2x4&list=PL_lsbAsL_o2CSuhUhJIiW0IkdT5C2wGWj&index=5) walks through all the changes that are needed. 
+ - Multi-node distributed training can be conducted with minimal modifications to the linked [training](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/src/MakeItTrain.py) and [trainer](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/src/YuriTheTrainerWhoTrains.py) scripts (and the `torchrun` command above). 
+  - For those unfamiliar with implementing distributed training (with PyTorch DDP), the following [video](https://www.youtube.com/watch?v=KaAJtI1T2x4&list=PL_lsbAsL_o2CSuhUhJIiW0IkdT5C2wGWj&index=5) walks through all the changes that are needed. 
  - An example of how to train VADEr in a SLURM-based HPC environment is provided [here](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/scripts/RiseAsMyApprentice.sh).
 
 ## Quick Start: 
