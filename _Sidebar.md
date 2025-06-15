@@ -2,9 +2,10 @@
  - [Training VADEr: Overview & Quick Start](https://github.com/jvtalwar/DARTH_VADEr/wiki/Training-VADEr:-Overview--&--Quick-Start)
    - [Enabling Dataloading: Data Processing and Expected Formatting](https://github.com/jvtalwar/DARTH_VADEr/wiki/Enabling-Dataloading:-Data-Processing-and-Expected-Formatting)
    - [CONFIG-uring VADEr](https://github.com/jvtalwar/DARTH_VADEr/wiki/CONFIG%E2%80%90uring-VADEr)
-     - Keeping the Dark Side in Check: Available Regularizations
-     - Adapting the Architecture: Setting VADEr and Training Hyperparameters
-     - Expanding the (Data) Galaxy: Supported Data Augmentations
-     - There Are Others: Exploring VADEr's (Remaining) Capabilities 
+     - [Overview](https://github.com/jvtalwar/DARTH_VADEr/wiki/CONFIG%E2%80%90uring-VADEr#the-vader-config)
+     - [Dataset](https://github.com/jvtalwar/DARTH_VADEr/wiki/CONFIG%E2%80%90uring-VADEr#dataset)
+     - [Model](https://github.com/jvtalwar/DARTH_VADEr/wiki/CONFIG%E2%80%90uring-VADEr#model_params)
+     - [Optimizer](https://github.com/jvtalwar/DARTH_VADEr/wiki/CONFIG%E2%80%90uring-VADEr#optimizer_params)
+     - [Train & Checkpoint](https://github.com/jvtalwar/DARTH_VADEr/wiki/CONFIG%E2%80%90uring-VADEr#train_and_checkpoint) 
  - [VADEr Inference: Computing Polygenic Risk Scores with VADEr](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/VADEr_Inference.ipynb)
  - [Computing DARTH Scores: VADEr Interpretability](https://github.com/jvtalwar/DARTH_VADEr/blob/main/VADEr/DARTH_Computation.ipynb)
