@@ -132,7 +132,7 @@ optimizer_params:
   optimizer: AdamW
   weight_decay: 0.1
 ```
-which setts the optimization algorithm to AdamW and sets the optimizer Betas to (0.9, 0.99) and the weight decay to 0.1. Note the specific usage of `betas` and `weight_decay`, as each matches PyTorch's [AdamW](https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html) parameters.
+which sets the optimization algorithm to AdamW and sets the optimizer Betas to (0.9, 0.99) and the weight decay to 0.1. Note the specific usage of `betas` and `weight_decay`, as each matches PyTorch's [AdamW](https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html) parameters.
 
 ## `train_and_checkpoint`: 
 
